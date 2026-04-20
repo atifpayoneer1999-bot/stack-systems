@@ -25,8 +25,8 @@ export const CustomCursor = () => {
     window.addEventListener('mousemove', move);
 
     const animate = () => {
-      dotPos.current.x += (pos.current.x - dotPos.current.x) * 0.12;
-      dotPos.current.y += (pos.current.y - dotPos.current.y) * 0.12;
+      dotPos.current.x += (pos.current.x - dotPos.current.x) * 0.28;
+      dotPos.current.y += (pos.current.y - dotPos.current.y) * 0.28;
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate(${pos.current.x - 5}px, ${pos.current.y - 5}px) scale(${hovering.current ? 2.5 : 1})`;
         cursorRef.current.style.opacity = hovering.current ? '0.6' : '1';

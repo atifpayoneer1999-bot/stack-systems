@@ -46,11 +46,7 @@ export const SERVICE_PAGES = {
       { title: 'Scalable Architecture', desc: 'Microservices, serverless, and cloud-native patterns built to grow.', icon: 'trending_up' },
       { title: 'Post-Launch Support', desc: '6 months of free maintenance, bug fixes, and feature updates.', icon: 'target' },
     ],
-    pricing: [
-      { tier: 'Basic', price: '$1,500', period: 'Starting from', features: ['Single-page website', 'Responsive design', 'Contact form', '3 revision rounds', '1 month support'], color: '#06B6D4', popular: false },
-      { tier: 'Standard', price: '$5,000', period: 'Starting from', features: ['Multi-page web app', 'CMS integration', 'API development', 'User authentication', '3 months support', 'SEO setup'], color: '#2563EB', popular: true },
-      { tier: 'Premium', price: '$15,000', period: 'Starting from', features: ['Enterprise application', 'Mobile + Web', 'Custom backend', 'Third-party integrations', '6 months support', 'DevOps & CI/CD', 'Dedicated team'], color: '#8B5CF6', popular: false },
-    ],
+
     faqs: [
       { q: 'What technologies do you use for web development?', a: 'We primarily use React, Next.js, and Node.js for web applications. For mobile, we use React Native and Flutter. Our backend stack includes Node.js, Python, and Laravel depending on project needs.' },
       { q: 'How long does a typical project take?', a: 'A basic website takes 2-4 weeks. A standard web app takes 6-12 weeks. Enterprise applications with mobile can take 3-6 months depending on complexity.' },
@@ -108,11 +104,7 @@ export const SERVICE_PAGES = {
       { title: 'Unlimited Revisions', desc: 'We iterate until you are 100% satisfied with the result.', icon: 'trending_up' },
       { title: 'Complete Packages', desc: 'From logo to full brand kit — everything your brand needs.', icon: 'briefcase' },
     ],
-    pricing: [
-      { tier: 'Basic', price: '$500', period: 'Starting from', features: ['Logo design (3 concepts)', '2 revision rounds', 'Business card design', 'Source files (AI/PSD)', 'Social media avatar'], color: '#EC4899', popular: false },
-      { tier: 'Standard', price: '$2,000', period: 'Starting from', features: ['Full brand identity', 'Logo + variations', 'Color & typography system', 'Social media kit (10 templates)', 'Brand guidelines PDF', 'Stationery design'], color: '#8B5CF6', popular: true },
-      { tier: 'Premium', price: '$5,000', period: 'Starting from', features: ['Complete brand package', 'UI/UX design (app/web)', 'Motion graphics intro', 'Print collateral suite', 'Packaging design', 'Unlimited revisions', '3D brand mockups'], color: '#2563EB', popular: false },
-    ],
+
     faqs: [
       { q: 'How many logo concepts do you provide?', a: 'We provide 3 unique logo concepts. You choose your favorite and we refine it through revision rounds until it perfect.' },
       { q: 'What file formats do I receive?', a: 'You get all source files (AI, PSD, Figma) plus exports in PNG, SVG, JPG, PDF. We also provide files optimized for web, print, and social media.' },
@@ -172,11 +164,7 @@ export const SERVICE_PAGES = {
       { title: 'Fast Turnaround', desc: 'Reels in 24-48 hours. Full videos in 5-7 business days.', icon: 'zap' },
       { title: 'Engagement Focused', desc: 'Editing techniques proven to boost retention and engagement.', icon: 'trending_up' },
     ],
-    pricing: [
-      { tier: 'Basic', price: '$200', period: 'Per video', features: ['Social media reel (30-60s)', 'Basic cuts & transitions', 'Background music', 'Text overlays', '1 revision round'], color: '#F59E0B', popular: false },
-      { tier: 'Standard', price: '$800', period: 'Per video', features: ['YouTube video (5-15 min)', 'Professional editing', 'Color grading', 'Motion graphics', 'Sound design', 'Thumbnail design', '2 revision rounds'], color: '#EC4899', popular: true },
-      { tier: 'Premium', price: '$2,500', period: 'Per project', features: ['Full video campaign', 'Multiple formats (Reel + YT + Ad)', 'Advanced motion graphics', 'Voiceover recording', 'Licensed music', 'Unlimited revisions', 'Monthly retainer option'], color: '#8B5CF6', popular: false },
-    ],
+
     faqs: [
       { q: 'What video formats do you deliver?', a: 'We deliver in MP4, MOV, and any platform-specific format you need. We optimize for YouTube (16:9), Instagram/TikTok (9:16), and Facebook/LinkedIn (1:1).' },
       { q: 'Do you provide raw footage shooting?', a: 'We specialize in post-production (editing, effects, grading). However, we can recommend trusted videography partners for shooting.' },
@@ -235,11 +223,7 @@ export const SERVICE_PAGES = {
       { title: 'ROI Focused', desc: 'We optimize for conversions and revenue, not vanity metrics.', icon: 'target' },
       { title: 'Transparent Reporting', desc: 'Weekly reports with clear metrics, insights & next steps.', icon: 'award' },
     ],
-    pricing: [
-      { tier: 'Basic', price: '$800', period: '/month', features: ['1 platform management', 'Ad campaign setup', '4 ad creatives/month', 'Monthly reporting', 'Budget up to $1,000/mo'], color: '#10B981', popular: false },
-      { tier: 'Standard', price: '$2,500', period: '/month', features: ['3 platform management', 'Full funnel campaigns', '12 ad creatives/month', 'A/B testing', 'Bi-weekly reporting', 'Landing page design', 'Budget up to $5,000/mo'], color: '#2563EB', popular: true },
-      { tier: 'Premium', price: '$6,000', period: '/month', features: ['All platforms managed', 'Unlimited ad creatives', 'Video ad production', 'Email marketing', 'Weekly strategy calls', 'Custom analytics dashboard', 'Dedicated account manager', 'Budget up to $20,000/mo'], color: '#8B5CF6', popular: false },
-    ],
+
     faqs: [
       { q: 'Which platforms do you advertise on?', a: 'We run campaigns on Facebook, Instagram, LinkedIn, Google (Search & Display), TikTok, Snapchat, and WhatsApp. We recommend the best platforms based on your audience.' },
       { q: 'What is your minimum ad budget?', a: 'We recommend a minimum of $500/month in ad spend for effective campaigns. Our management fees are separate from your ad budget.' },
@@ -294,11 +278,7 @@ export const SERVICE_PAGES = {
       { title: 'Proven Results', desc: 'Average 200% traffic increase within 6 months for our clients.', icon: 'zap' },
       { title: 'Monthly Reporting', desc: 'Transparent rank tracking, traffic reports & ROI analysis.', icon: 'target' },
     ],
-    pricing: [
-      { tier: 'Basic', price: '$600', period: '/month', features: ['SEO audit', '10 keyword targets', 'On-page optimization', 'Google Business setup', 'Monthly rank report'], color: '#EF4444', popular: false },
-      { tier: 'Standard', price: '$1,500', period: '/month', features: ['25 keyword targets', 'On-page + Off-page SEO', '4 blog posts/month', 'Link building (5/mo)', 'Technical SEO fixes', 'Bi-weekly reporting', 'Competitor monitoring'], color: '#2563EB', popular: true },
-      { tier: 'Premium', price: '$4,000', period: '/month', features: ['50+ keyword targets', 'Full SEO management', '8 blog posts/month', 'Link building (15/mo)', 'Content strategy', 'Weekly reporting', 'Dedicated SEO manager', 'Schema & Core Web Vitals'], color: '#8B5CF6', popular: false },
-    ],
+
     faqs: [
       { q: 'How long does SEO take to show results?', a: 'SEO is a long-term strategy. You can see initial improvements in 3-4 months, with significant results in 6-12 months depending on competition level.' },
       { q: 'Do you guarantee first page rankings?', a: 'No one can honestly guarantee specific rankings. What we guarantee is clear improvement in rankings, traffic, and conversions through proven methods.' },

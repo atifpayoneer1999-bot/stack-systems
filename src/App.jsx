@@ -6,6 +6,7 @@ import {
   PortfolioLightbox,
   ContactInfoPanel,
 } from "./missing-pieces";
+import { ScrollReveal, StaggeredCards, ZoomReveal, AlternateSlide, StaggeredZoomGrid } from "./animations";
 
 // ─── ICONS ───────────────────────────────────────────────────────────────────
 const Icon = ({ name, size = 20, className = "" }) => {
@@ -100,7 +101,7 @@ const SERVICE_PAGES = {
     techStack:[{name:"React",color:"#61DAFB"},{name:"Next.js",color:"#ffffff"},{name:"Flutter",color:"#02569B"},{name:"Node.js",color:"#339933"},{name:"Python",color:"#3776AB"},{name:"Laravel",color:"#FF2D20"},{name:"TypeScript",color:"#3178C6"},{name:"Docker",color:"#2496ED"},{name:"AWS",color:"#FF9900"},{name:"Firebase",color:"#FFCA28"}],
     process:[{step:"Wireframe",icon:"layers",desc:"Map user flows, create wireframes and information architecture"},{step:"Design",icon:"palette",desc:"Craft pixel-perfect UI/UX in Figma with your brand system"},{step:"Code",icon:"code",desc:"Agile sprints with clean, tested, production-ready code"},{step:"Test",icon:"check",desc:"Comprehensive QA — unit tests, integration, and UAT"},{step:"Launch",icon:"send",desc:"Deploy to production with CI/CD, monitoring & support"}],
     whyUs:[{title:"Full-Stack Expertise",desc:"Frontend, backend, mobile, DevOps — we cover the entire stack.",icon:"layers"},{title:"Agile Delivery",desc:"Bi-weekly sprints, daily standups, and transparent progress tracking.",icon:"zap"},{title:"Scalable Architecture",desc:"Microservices, serverless, and cloud-native patterns built to grow.",icon:"trending_up"},{title:"Post-Launch Support",desc:"6 months of free maintenance, bug fixes, and feature updates.",icon:"target"}],
-    pricing:[{tier:"Basic",price:"$1,500",period:"Starting from",features:["Single-page website","Responsive design","Contact form","3 revision rounds","1 month support"],color:"#06B6D4",popular:false},{tier:"Standard",price:"$5,000",period:"Starting from",features:["Multi-page web app","CMS integration","API development","User authentication","3 months support","SEO setup"],color:"#2563EB",popular:true},{tier:"Premium",price:"$15,000",period:"Starting from",features:["Enterprise application","Mobile + Web","Custom backend","Third-party integrations","6 months support","DevOps & CI/CD","Dedicated team"],color:"#8B5CF6",popular:false}],
+
     faqs:[{q:"What technologies do you use?",a:"We primarily use React, Next.js, and Node.js for web applications. For mobile, we use React Native and Flutter."},{q:"How long does a typical project take?",a:"A basic website takes 2-4 weeks. A standard web app takes 6-12 weeks. Enterprise applications can take 3-6 months."},{q:"Do you provide source code ownership?",a:"Absolutely. You own 100% of the source code, design files, and all intellectual property."},{q:"What about maintenance after launch?",a:"All plans include post-launch support. We also offer ongoing maintenance retainers."}],
     relatedServices:["design","seo"],
   },
@@ -125,7 +126,7 @@ const SERVICE_PAGES = {
     techStack:[{name:"Figma",color:"#F24E1E"},{name:"Illustrator",color:"#FF9A00"},{name:"Photoshop",color:"#31A8FF"},{name:"After Effects",color:"#9999FF"},{name:"InDesign",color:"#FF3366"},{name:"Canva Pro",color:"#00C4CC"}],
     process:[{step:"Discovery",icon:"search",desc:"Understand your brand, audience, competitors & goals"},{step:"Mood Board",icon:"palette",desc:"Visual direction — colors, styles, references & inspiration"},{step:"Concepts",icon:"sparkles",desc:"3 unique design concepts presented for your review"},{step:"Refine",icon:"target",desc:"Iterate based on feedback until perfect"},{step:"Deliver",icon:"check",desc:"Final files in all formats + brand guidelines document"}],
     whyUs:[{title:"Creative Vision",desc:"Award-winning designers who push creative boundaries.",icon:"sparkles"},{title:"Brand Strategy",desc:"Design backed by research, strategy, and market understanding.",icon:"target"},{title:"Unlimited Revisions",desc:"We iterate until you are 100% satisfied with the result.",icon:"trending_up"},{title:"Complete Packages",desc:"From logo to full brand kit — everything your brand needs.",icon:"briefcase"}],
-    pricing:[{tier:"Basic",price:"$500",period:"Starting from",features:["Logo design (3 concepts)","2 revision rounds","Business card design","Source files","Social media avatar"],color:"#EC4899",popular:false},{tier:"Standard",price:"$2,000",period:"Starting from",features:["Full brand identity","Logo + variations","Color & typography system","Social media kit","Brand guidelines PDF","Stationery design"],color:"#8B5CF6",popular:true},{tier:"Premium",price:"$5,000",period:"Starting from",features:["Complete brand package","UI/UX design","Motion graphics intro","Print collateral suite","Packaging design","Unlimited revisions"],color:"#2563EB",popular:false}],
+
     faqs:[{q:"How many logo concepts do you provide?",a:"We provide 3 unique logo concepts. You choose your favorite and we refine it."},{q:"What file formats do I receive?",a:"You get all source files (AI, PSD, Figma) plus exports in PNG, SVG, JPG, PDF."},{q:"Can you match our existing brand style?",a:"Absolutely. We can work within your existing brand guidelines or evolve your brand."},{q:"How long does a brand identity take?",a:"A logo alone takes 1-2 weeks. A full brand identity package typically takes 3-4 weeks."}],
     relatedServices:["video","web-mobile"],
   },
@@ -146,7 +147,7 @@ const SERVICE_PAGES = {
     techStack:[{name:"Premiere Pro",color:"#9999FF"},{name:"After Effects",color:"#9999FF"},{name:"DaVinci Resolve",color:"#FF6B35"},{name:"Final Cut Pro",color:"#999999"},{name:"CapCut Pro",color:"#00F0FF"},{name:"Audition",color:"#00E4BB"}],
     process:[{step:"Brief",icon:"search",desc:"Understand the vision, audience, platform & style requirements"},{step:"Storyboard",icon:"layers",desc:"Script outline, shot list & visual plan"},{step:"Edit",icon:"video",desc:"Professional editing — cuts, transitions, pacing"},{step:"Color & Sound",icon:"palette",desc:"Cinematic color grading, sound mixing & music"},{step:"Deliver",icon:"send",desc:"Export in all formats, platform-optimized"}],
     whyUs:[{title:"Cinematic Quality",desc:"Hollywood-grade color grading and professional editing.",icon:"award"},{title:"Platform Optimized",desc:"Videos tailored for each platform — aspect ratio, length, hooks.",icon:"smartphone"},{title:"Fast Turnaround",desc:"Reels in 24-48 hours. Full videos in 5-7 business days.",icon:"zap"},{title:"Engagement Focused",desc:"Editing techniques proven to boost retention.",icon:"trending_up"}],
-    pricing:[{tier:"Basic",price:"$200",period:"Per video",features:["Social media reel (30-60s)","Basic cuts & transitions","Background music","Text overlays","1 revision round"],color:"#F59E0B",popular:false},{tier:"Standard",price:"$800",period:"Per video",features:["YouTube video (5-15 min)","Professional editing","Color grading","Motion graphics","Sound design","Thumbnail design"],color:"#EC4899",popular:true},{tier:"Premium",price:"$2,500",period:"Per project",features:["Full video campaign","Multiple formats","Advanced motion graphics","Voiceover recording","Licensed music","Unlimited revisions"],color:"#8B5CF6",popular:false}],
+
     faqs:[{q:"What video formats do you deliver?",a:"We deliver in MP4, MOV, and any platform-specific format you need."},{q:"How fast can you deliver a reel?",a:"Reels can be delivered within 24-48 hours. Longer videos take 5-7 business days."},{q:"Can you do monthly video editing?",a:"Yes! We offer monthly retainer packages for consistent content."},{q:"Do you handle music licensing?",a:"Yes, we use royalty-free music libraries and can handle commercial licensing."}],
     relatedServices:["design","marketing"],
   },
@@ -163,7 +164,7 @@ const SERVICE_PAGES = {
     techStack:[{name:"Meta Ads",color:"#1877F2"},{name:"Google Ads",color:"#4285F4"},{name:"TikTok Ads",color:"#EE1D52"},{name:"Mailchimp",color:"#FFE01B"},{name:"HubSpot",color:"#FF7A59"},{name:"Google Analytics",color:"#E37400"},{name:"Hotjar",color:"#FD3A5C"}],
     process:[{step:"Research",icon:"search",desc:"Audience analysis, competitor research & market mapping"},{step:"Strategy",icon:"target",desc:"Campaign goals, funnel design, budget allocation & KPIs"},{step:"Create",icon:"palette",desc:"Ad creatives, copy, landing pages & tracking setup"},{step:"Launch",icon:"send",desc:"Campaign deployment with proper targeting & optimization"},{step:"Optimize",icon:"trending_up",desc:"A/B testing, audience refinement & ROAS improvement"}],
     whyUs:[{title:"Data-Driven",desc:"Every decision backed by analytics, not guesswork.",icon:"trending_up"},{title:"Multi-Platform",desc:"Unified campaigns across Facebook, Google, TikTok & more.",icon:"globe"},{title:"ROI Focused",desc:"We optimize for conversions and revenue, not vanity metrics.",icon:"target"},{title:"Transparent Reporting",desc:"Weekly reports with clear metrics, insights & next steps.",icon:"award"}],
-    pricing:[{tier:"Basic",price:"$800",period:"/month",features:["1 platform management","Ad campaign setup","4 ad creatives/month","Monthly reporting","Budget up to $1,000/mo"],color:"#10B981",popular:false},{tier:"Standard",price:"$2,500",period:"/month",features:["3 platform management","Full funnel campaigns","12 ad creatives/month","A/B testing","Bi-weekly reporting","Landing page design"],color:"#2563EB",popular:true},{tier:"Premium",price:"$6,000",period:"/month",features:["All platforms managed","Unlimited ad creatives","Video ad production","Email marketing","Weekly strategy calls","Dedicated account manager"],color:"#8B5CF6",popular:false}],
+
     faqs:[{q:"Which platforms do you advertise on?",a:"We run campaigns on Facebook, Instagram, LinkedIn, Google, TikTok, Snapchat, and WhatsApp."},{q:"What is your minimum ad budget?",a:"We recommend a minimum of $500/month in ad spend."},{q:"How quickly will I see results?",a:"Initial results appear within 1-2 weeks. Optimal performance comes after 4-6 weeks."},{q:"Do you create the ad content?",a:"Yes! Our team creates ad copy, images, and videos."}],
     relatedServices:["seo","design"],
   },
@@ -185,7 +186,7 @@ const SERVICE_PAGES = {
     techStack:[{name:"SEMrush",color:"#FF642D"},{name:"Ahrefs",color:"#2563EB"},{name:"Google SC",color:"#4285F4"},{name:"Screaming Frog",color:"#73C41D"},{name:"Moz",color:"#1DA1F2"},{name:"Surfer SEO",color:"#29B6F6"},{name:"GA4",color:"#E37400"}],
     process:[{step:"Audit",icon:"search",desc:"Full technical SEO audit & competitor analysis"},{step:"Research",icon:"target",desc:"Keyword research, search intent analysis & content gaps"},{step:"Optimize",icon:"code",desc:"On-page fixes, content optimization & technical improvements"},{step:"Build",icon:"external_link",desc:"Link building, content creation & authority development"},{step:"Monitor",icon:"trending_up",desc:"Rank tracking, traffic analysis & continuous optimization"}],
     whyUs:[{title:"White-Hat Only",desc:"Ethical, sustainable SEO that builds lasting authority.",icon:"award"},{title:"Data-Driven",desc:"Every action backed by keyword data and analytics.",icon:"trending_up"},{title:"Proven Results",desc:"Average 200% traffic increase within 6 months.",icon:"zap"},{title:"Monthly Reporting",desc:"Transparent rank tracking, traffic reports & ROI analysis.",icon:"target"}],
-    pricing:[{tier:"Basic",price:"$600",period:"/month",features:["SEO audit","10 keyword targets","On-page optimization","Google Business setup","Monthly rank report"],color:"#EF4444",popular:false},{tier:"Standard",price:"$1,500",period:"/month",features:["25 keyword targets","On-page + Off-page SEO","4 blog posts/month","Link building (5/mo)","Technical SEO fixes","Bi-weekly reporting"],color:"#2563EB",popular:true},{tier:"Premium",price:"$4,000",period:"/month",features:["50+ keyword targets","Full SEO management","8 blog posts/month","Link building (15/mo)","Content strategy","Weekly reporting","Dedicated SEO manager"],color:"#8B5CF6",popular:false}],
+
     faqs:[{q:"How long does SEO take to show results?",a:"Initial improvements in 3-4 months, significant results in 6-12 months."},{q:"Do you guarantee first page rankings?",a:"No one can honestly guarantee rankings. We guarantee clear improvement through proven methods."},{q:"What is your link building approach?",a:"White-hat: guest posts, digital PR, broken link building, and content-driven outreach."},{q:"Do you provide content writing?",a:"Yes! SEO content writers create keyword-optimized blog posts and pillar content."}],
     relatedServices:["marketing","web-mobile"],
   },
@@ -207,8 +208,7 @@ const ProcessStepper = ({steps,color,darkMode}) => {
   return <div><div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:0,marginBottom:48,overflowX:"auto",padding:"0 16px"}}>{steps.map((s,i) => <div key={s.step} style={{display:"flex",alignItems:"center"}}><div onClick={()=>setActive(i)} style={{width:72,height:72,borderRadius:"50%",cursor:"pointer",background:active===i?`linear-gradient(135deg,${color},${color}bb)`:c?"rgba(255,255,255,0.04)":"rgba(0,0,0,0.04)",border:`2px solid ${active===i?color:c?"rgba(255,255,255,0.08)":"rgba(0,0,0,0.08)"}`,display:"flex",alignItems:"center",justifyContent:"center",color:active===i?"#fff":c?"rgba(255,255,255,0.4)":"rgba(10,15,44,0.4)",transition:"all 0.4s ease",flexShrink:0,transform:active===i?"scale(1.1)":"scale(1)"}}><Icon name={s.icon} size={22}/></div>{i<steps.length-1 && <div style={{width:60,height:2,background:c?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.06)",position:"relative",flexShrink:0}}><div style={{height:"100%",width:active>i?"100%":"0%",background:color,borderRadius:2,transition:"width 0.5s"}}/></div>}</div>)}</div><div style={{textAlign:"center",maxWidth:500,margin:"0 auto"}}><div style={{fontSize:13,fontWeight:700,color,letterSpacing:"1px",textTransform:"uppercase",marginBottom:8}}>Step {active+1}</div><h3 style={{fontFamily:"'Syne', sans-serif",fontWeight:800,fontSize:24,color:c?"#fff":"#0A0F2C",marginBottom:12}}>{steps[active].step}</h3><p style={{fontSize:15,color:c?"rgba(255,255,255,0.6)":"rgba(10,15,44,0.6)",lineHeight:1.7}}>{steps[active].desc}</p></div></div>;
 };
 
-// ─── PRICING CARDS ────────────────────────────────────────────────────────────
-const PricingCards = ({pricing,darkMode,setPage}) => <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24,alignItems:"stretch"}} className="stats-grid">{pricing.map(plan => <div key={plan.tier} style={{position:"relative",height:"100%",background:darkMode?"rgba(255,255,255,0.03)":"rgba(255,255,255,0.85)",backdropFilter:"blur(20px)",border:`${plan.popular?"2":"1"}px solid ${plan.popular?plan.color:darkMode?"rgba(255,255,255,0.08)":"rgba(0,0,0,0.06)"}`,borderRadius:20,padding:32,display:"flex",flexDirection:"column",transform:plan.popular?"scale(1.05)":"none",boxShadow:plan.popular?`0 20px 60px ${plan.color}20`:"none",zIndex:plan.popular?2:1}}>{plan.popular && <div style={{position:"absolute",top:-12,left:"50%",transform:"translateX(-50%)",background:`linear-gradient(135deg,${plan.color},${plan.color}cc)`,padding:"4px 20px",borderRadius:100,fontSize:11,fontWeight:700,color:"#fff",letterSpacing:"1px",textTransform:"uppercase"}}>Most Popular</div>}<div style={{fontSize:13,fontWeight:700,color:plan.color,letterSpacing:"1px",textTransform:"uppercase",marginBottom:8}}>{plan.tier}</div><div style={{fontSize:42,fontWeight:900,fontFamily:"'Syne', sans-serif",color:darkMode?"#fff":"#0A0F2C",marginBottom:4}}>{plan.price}</div><div style={{fontSize:13,color:darkMode?"rgba(255,255,255,0.4)":"rgba(10,15,44,0.4)",marginBottom:28}}>{plan.period}</div><div style={{flex:1,display:"flex",flexDirection:"column",gap:12,marginBottom:28}}>{plan.features.map(f => <div key={f} style={{display:"flex",alignItems:"center",gap:10}}><div style={{width:20,height:20,borderRadius:"50%",background:`${plan.color}15`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Icon name="check" size={11} style={{color:plan.color}}/></div><span style={{fontSize:14,color:darkMode?"rgba(255,255,255,0.7)":"rgba(10,15,44,0.7)"}}>{f}</span></div>)}</div><button onClick={()=>setPage("contact")} data-hover style={{background:plan.popular?`linear-gradient(135deg,${plan.color},${plan.color}cc)`:"transparent",border:plan.popular?"none":`1px solid ${plan.color}50`,padding:"14px",borderRadius:12,color:plan.popular?"#fff":plan.color,fontWeight:700,fontSize:15,width:"100%",cursor:"pointer",boxShadow:plan.popular?`0 8px 24px ${plan.color}30`:"none"}}>Get Started</button></div>)}</div>;
+
 
 // ─── FAQ ACCORDION ────────────────────────────────────────────────────────────
 const FAQAccordion = ({faqs,color,darkMode}) => { const [open, setOpen] = useState(null); return <div style={{display:"flex",flexDirection:"column",gap:12,maxWidth:800}}>{faqs.map((f,i) => <GlassCard key={i} darkMode={darkMode} hover={false} onClick={()=>setOpen(open===i?null:i)} style={{padding:0,cursor:"pointer",overflow:"hidden"}}><div style={{padding:"20px 24px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16}}><span style={{fontWeight:700,fontSize:15,color:darkMode?"#fff":"#0A0F2C",flex:1}}>{f.q}</span><div style={{color,flexShrink:0,transform:open===i?"rotate(180deg)":"rotate(0)",transition:"transform 0.3s"}}><Icon name="chevron_down" size={18}/></div></div>{open===i && <div style={{padding:"0 24px 20px",fontSize:14,color:darkMode?"rgba(255,255,255,0.6)":"rgba(10,15,44,0.6)",lineHeight:1.8,borderTop:`1px solid ${darkMode?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.06)"}`,paddingTop:16}}>{f.a}</div>}</GlassCard>)}</div>; };
@@ -255,8 +255,7 @@ const ServicePage = ({ serviceKey, darkMode, setPage }) => {
       <Section darkMode={c} style={{ background: c ? "#070B1F" : "#EEF2FF" }}><SectionTag label="Tools & Tech" darkMode={c} /><SectionTitle darkMode={c}>Tools We <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Master</span></SectionTitle><div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 40 }}>{data.techStack.map(t => <GlassCard key={t.name} darkMode={c} style={{ padding: "14px 24px", display: "flex", alignItems: "center", gap: 10 }}><div style={{ width: 10, height: 10, borderRadius: "50%", background: t.color, boxShadow: `0 0 12px ${t.color}60` }} /><span style={{ fontWeight: 600, fontSize: 14, color: c ? "#fff" : "#0A0F2C" }}>{t.name}</span></GlassCard>)}</div></Section>
       {/* WHY US */}
       <Section darkMode={c}><SectionTag label="Why Stack Systems" darkMode={c} /><SectionTitle darkMode={c}>Why Choose Us for <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{data.title}</span></SectionTitle><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))", gap: 20, marginTop: 40 }}>{data.whyUs.map(item => <GlassCard key={item.title} darkMode={c} style={{ padding: 28 }}><div style={{ width: 48, height: 48, borderRadius: 14, background: `${data.color}15`, border: `1px solid ${data.color}25`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, color: data.color }}><Icon name={item.icon} size={22} /></div><h4 style={{ fontWeight: 800, fontSize: 15, fontFamily: "'Syne', sans-serif", color: c ? "#fff" : "#0A0F2C", marginBottom: 8 }}>{item.title}</h4><p style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.5)", lineHeight: 1.7 }}>{item.desc}</p></GlassCard>)}</div></Section>
-      {/* PRICING */}
-      <Section darkMode={c} style={{ background: c ? "#070B1F" : "#EEF2FF" }}><SectionTag label="Pricing" darkMode={c} /><SectionTitle darkMode={c}>Transparent <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Pricing</span></SectionTitle><p style={{ color: c ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", fontSize: 16, maxWidth: 480, marginBottom: 48, lineHeight: 1.8 }}>Choose the plan that fits. Custom quotes available.</p><PricingCards pricing={data.pricing} darkMode={c} setPage={setPage} /></Section>
+
       {/* FAQ */}
       <Section darkMode={c}><SectionTag label="FAQ" darkMode={c} /><SectionTitle darkMode={c}>Frequently Asked <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Questions</span></SectionTitle><div style={{ marginTop: 40 }}><FAQAccordion faqs={data.faqs} color={data.color} darkMode={c} /></div></Section>
       {/* RELATED */}
@@ -284,8 +283,8 @@ const CustomCursor = ({ darkMode }) => {
     };
     window.addEventListener("mousemove", move);
     const animate = () => {
-      dotPos.current.x += (pos.current.x - dotPos.current.x) * 0.12;
-      dotPos.current.y += (pos.current.y - dotPos.current.y) * 0.12;
+      dotPos.current.x += (pos.current.x - dotPos.current.x) * 0.28;
+      dotPos.current.y += (pos.current.y - dotPos.current.y) * 0.28;
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate(${pos.current.x - 5}px, ${pos.current.y - 5}px) scale(${hovering.current ? 2.5 : 1})`;
         cursorRef.current.style.opacity = hovering.current ? "0.6" : "1";
@@ -540,75 +539,89 @@ const GlassCard = ({ children, darkMode, style = {}, onClick, hover = true }) =>
 };
 
 // ─── SERVICES PAGE ─────────────────────────────────────────────────────────────
-const ServicesSection = ({ darkMode, setPage, mini = false }) => (
+const ServicesSection = ({ darkMode, setPage, mini = false }) => {
+  return (
   <Section darkMode={darkMode} style={mini ? { padding: "80px 40px" } : {}}>
-    <SectionTag label="Our Services" darkMode={darkMode} />
-    <SectionTitle darkMode={darkMode}>
-      Everything Your Business<br />
-      <span style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Needs to Thrive Online</span>
-    </SectionTitle>
-    <p style={{ color: darkMode ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", fontSize: 17, maxWidth: 520, marginBottom: 60, lineHeight: 1.8 }}>
-      From code to creative, from strategy to execution — Stack Systems is your end-to-end digital partner.
-    </p>
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 20 }}>
-      {SERVICES.map(s => (
-        <GlassCard key={s.id} darkMode={darkMode} onClick={() => setPage(`service-${s.id}`)} style={{ padding: 28 }}>
-          <div style={{ width: 52, height: 52, borderRadius: 14, background: `${s.color}18`, border: `1px solid ${s.color}30`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20, color: s.color }}>
-            <Icon name={s.icon} size={24} />
-          </div>
-          <h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Syne', sans-serif", color: darkMode ? "#fff" : "#0A0F2C", marginBottom: 10, letterSpacing: "-0.5px" }}>{s.label}</h3>
-          <p style={{ fontSize: 14, color: darkMode ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.55)", lineHeight: 1.7, marginBottom: 20 }}>{s.desc}</p>
-          <div style={{ display: "flex", alignItems: "center", gap: 6, color: s.color, fontWeight: 600, fontSize: 13 }}>
-            Learn more <Icon name="arrow_right" size={14} />
-          </div>
-        </GlassCard>
+    <ScrollReveal><SectionTag label="Our Services" darkMode={darkMode} /></ScrollReveal>
+    <ScrollReveal delay={0.1}>
+      <SectionTitle darkMode={darkMode}>
+        Everything Your Business<br />
+        <span style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Needs to Thrive Online</span>
+      </SectionTitle>
+    </ScrollReveal>
+    <ScrollReveal delay={0.2}>
+      <p style={{ color: darkMode ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", fontSize: 17, maxWidth: 520, marginBottom: 60, lineHeight: 1.8 }}>
+        From code to creative, from strategy to execution — Stack Systems is your end-to-end digital partner.
+      </p>
+    </ScrollReveal>
+    <StaggeredCards stagger={0.12} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 20 }} className="services-grid">
+      {SERVICES.map((s) => (
+        <div key={s.id} className="svc-card-anim" style={{ '--card-accent': s.color }}>
+          <GlassCard darkMode={darkMode} onClick={() => setPage(`service-${s.id}`)} style={{ padding: 28 }}>
+            <div className="svc-icon-wrap" style={{ width: 52, height: 52, borderRadius: 14, background: `${s.color}18`, border: `1px solid ${s.color}30`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20, color: s.color, transition: "transform 0.4s ease, box-shadow 0.4s ease" }}>
+              <Icon name={s.icon} size={24} />
+            </div>
+            <h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Syne', sans-serif", color: darkMode ? "#fff" : "#0A0F2C", marginBottom: 10, letterSpacing: "-0.5px" }}>{s.label}</h3>
+            <p style={{ fontSize: 14, color: darkMode ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.55)", lineHeight: 1.7, marginBottom: 20 }}>{s.desc}</p>
+            <div className="svc-link" style={{ display: "flex", alignItems: "center", gap: 6, color: s.color, fontWeight: 600, fontSize: 13, transition: "gap 0.3s ease" }}>
+              Learn more <Icon name="arrow_right" size={14} />
+            </div>
+          </GlassCard>
+        </div>
       ))}
-    </div>
+    </StaggeredCards>
   </Section>
-);
+  );
+};
 
 // ─── PORTFOLIO PAGE ────────────────────────────────────────────────────────────
 const PortfolioSection = ({ darkMode, mini = false }) => {
   const [lightbox, setLightbox] = useState(null);
   return (
     <Section darkMode={darkMode} style={mini ? { padding: "80px 40px", background: darkMode ? "#070B1F" : "#EEF2FF" } : { background: darkMode ? "#070B1F" : "#EEF2FF" }}>
-      <SectionTag label="Our Work" darkMode={darkMode} />
-      <SectionTitle darkMode={darkMode}>
-        Projects That{" "}
-        <span style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Define Us</span>
-      </SectionTitle>
-      <p style={{ color: darkMode ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", fontSize: 17, maxWidth: 500, marginBottom: 60, lineHeight: 1.8 }}>
-        A snapshot of our finest work across industries and disciplines.
-      </p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: 20 }}>
+      <ScrollReveal><SectionTag label="Our Work" darkMode={darkMode} /></ScrollReveal>
+      <ScrollReveal delay={0.1}>
+        <SectionTitle darkMode={darkMode}>
+          Projects That{" "}
+          <span style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Define Us</span>
+        </SectionTitle>
+      </ScrollReveal>
+      <ScrollReveal delay={0.2}>
+        <p style={{ color: darkMode ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", fontSize: 17, maxWidth: 500, marginBottom: 60, lineHeight: 1.8 }}>
+          A snapshot of our finest work across industries and disciplines.
+        </p>
+      </ScrollReveal>
+      <StaggeredZoomGrid stagger={0.12} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: 20 }} className="portfolio-grid">
         {PORTFOLIO.map((p, i) => (
-          <GlassCard key={i} darkMode={darkMode} onClick={() => setLightbox(p)} style={{ padding: 0, overflow: "hidden", cursor: "pointer" }}>
-            <div style={{ height: 200, background: `linear-gradient(135deg, ${p.color}22, ${p.color}44)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64, position: "relative" }}>
-              {p.img}
-              <div style={{ position: "absolute", top: 16, right: 16, background: p.color, borderRadius: 100, padding: "4px 12px" }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: "#fff", letterSpacing: "0.5px" }}>{p.tag}</span>
-              </div>
-              {/* Hover overlay */}
-              <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0)", display: "flex", alignItems: "center", justifyContent: "center", transition: "background 0.3s" }}
-                onMouseEnter={e => e.currentTarget.style.background = "rgba(0,0,0,0.35)"}
-                onMouseLeave={e => e.currentTarget.style.background = "rgba(0,0,0,0)"}>
-                <div style={{ opacity: 0, transform: "scale(0.8)", transition: "all 0.25s", background: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)", borderRadius: 10, padding: "8px 18px", color: "#fff", fontWeight: 700, fontSize: 13, border: "1px solid rgba(255,255,255,0.2)" }}
-                  onMouseEnter={e => { e.currentTarget.style.opacity = "1"; e.currentTarget.style.transform = "scale(1)"; e.currentTarget.parentElement.style.background = "rgba(0,0,0,0.35)"; }}
-                  ref={el => { if (el) { const parent = el.parentElement; parent.onmouseenter = () => { el.style.opacity = "1"; el.style.transform = "scale(1)"; }; parent.onmouseleave = () => { el.style.opacity = "0"; el.style.transform = "scale(0.8)"; }; } }}>
-                  View Project ↗
+          <div key={i} className="portfolio-card-wrap" style={{ '--card-accent': p.color }}>
+            <GlassCard darkMode={darkMode} onClick={() => setLightbox(p)} style={{ padding: 0, overflow: "hidden", cursor: "pointer" }}>
+              <div style={{ height: 200, background: `linear-gradient(135deg, ${p.color}22, ${p.color}44)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64, position: "relative" }}>
+                {p.img}
+                <div style={{ position: "absolute", top: 16, right: 16, background: p.color, borderRadius: 100, padding: "4px 12px" }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: "#fff", letterSpacing: "0.5px" }}>{p.tag}</span>
+                </div>
+                {/* Hover overlay */}
+                <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0)", display: "flex", alignItems: "center", justifyContent: "center", transition: "background 0.3s" }}
+                  onMouseEnter={e => e.currentTarget.style.background = "rgba(0,0,0,0.35)"}
+                  onMouseLeave={e => e.currentTarget.style.background = "rgba(0,0,0,0)"}>
+                  <div style={{ opacity: 0, transform: "scale(0.8)", transition: "all 0.25s", background: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)", borderRadius: 10, padding: "8px 18px", color: "#fff", fontWeight: 700, fontSize: 13, border: "1px solid rgba(255,255,255,0.2)" }}
+                    onMouseEnter={e => { e.currentTarget.style.opacity = "1"; e.currentTarget.style.transform = "scale(1)"; e.currentTarget.parentElement.style.background = "rgba(0,0,0,0.35)"; }}
+                    ref={el => { if (el) { const parent = el.parentElement; parent.onmouseenter = () => { el.style.opacity = "1"; el.style.transform = "scale(1)"; }; parent.onmouseleave = () => { el.style.opacity = "0"; el.style.transform = "scale(0.8)"; }; } }}>
+                    View Project ↗
+                  </div>
                 </div>
               </div>
-            </div>
-            <div style={{ padding: 24 }}>
-              <div style={{ fontSize: 12, color: p.color, fontWeight: 600, letterSpacing: "0.5px", marginBottom: 8 }}>{p.cat}</div>
-              <h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Syne', sans-serif", color: darkMode ? "#fff" : "#0A0F2C", letterSpacing: "-0.5px", marginBottom: 16 }}>{p.title}</h3>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, color: p.color, fontWeight: 600, fontSize: 13 }}>
-                View Case Study <Icon name="external_link" size={13} />
+              <div style={{ padding: 24 }}>
+                <div style={{ fontSize: 12, color: p.color, fontWeight: 600, letterSpacing: "0.5px", marginBottom: 8 }}>{p.cat}</div>
+                <h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Syne', sans-serif", color: darkMode ? "#fff" : "#0A0F2C", letterSpacing: "-0.5px", marginBottom: 16 }}>{p.title}</h3>
+                <div className="portfolio-link" style={{ display: "flex", alignItems: "center", gap: 6, color: p.color, fontWeight: 600, fontSize: 13, transition: "gap 0.3s ease" }}>
+                  View Case Study <Icon name="external_link" size={13} />
+                </div>
               </div>
-            </div>
-          </GlassCard>
+            </GlassCard>
+          </div>
         ))}
-      </div>
+      </StaggeredZoomGrid>
       <PortfolioLightbox item={lightbox} onClose={() => setLightbox(null)} darkMode={darkMode} />
     </Section>
   );
@@ -619,21 +632,25 @@ const AboutPage = ({ darkMode, setPage }) => (
   <div style={{ paddingTop: 80 }}>
     <Section darkMode={darkMode}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }} className="about-grid">
-        <div>
-          <SectionTag label="About Stack Systems" darkMode={darkMode} />
-          <SectionTitle darkMode={darkMode}>
-            Crafted in United Kingdom.<br />
-            <span style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Built for the World.</span>
-          </SectionTitle>
-          <p style={{ color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", fontSize: 16, lineHeight: 1.9, marginBottom: 24 }}>
-            Stack Systems is a premium digital agency based in United Kingdom. We've spent years refining our craft — combining technical excellence with strategic thinking to deliver digital products that make a real difference.
-          </p>
-          <p style={{ color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", fontSize: 16, lineHeight: 1.9, marginBottom: 40 }}>
-            Our team of designers, developers, and marketers work in perfect sync to bring your vision to life — on time, on budget, and beyond expectations.
-          </p>
-          <AnimatedStats stats={STATS} darkMode={darkMode} layout="grid" />
-        </div>
-        <div>
+        <AlternateSlide index={0}>
+          <ScrollReveal><SectionTag label="About Stack Systems" darkMode={darkMode} /></ScrollReveal>
+          <ScrollReveal delay={0.1}>
+            <SectionTitle darkMode={darkMode}>
+              Crafted in United Kingdom.<br />
+              <span style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Built for the World.</span>
+            </SectionTitle>
+          </ScrollReveal>
+          <ScrollReveal delay={0.2}>
+            <p style={{ color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", fontSize: 16, lineHeight: 1.9, marginBottom: 24 }}>
+              Stack Systems is a premium digital agency based in United Kingdom. We've spent years refining our craft — combining technical excellence with strategic thinking to deliver digital products that make a real difference.
+            </p>
+            <p style={{ color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", fontSize: 16, lineHeight: 1.9, marginBottom: 40 }}>
+              Our team of designers, developers, and marketers work in perfect sync to bring your vision to life — on time, on budget, and beyond expectations.
+            </p>
+            <AnimatedStats stats={STATS} darkMode={darkMode} layout="grid" />
+          </ScrollReveal>
+        </AlternateSlide>
+        <AlternateSlide index={1}>
           {/* Values */}
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {[
@@ -653,7 +670,7 @@ const AboutPage = ({ darkMode, setPage }) => (
               </GlassCard>
             ))}
           </div>
-        </div>
+        </AlternateSlide>
       </div>
       <style>{`@media(max-width:768px){.about-grid{grid-template-columns:1fr!important}}`}</style>
     </Section>
@@ -848,7 +865,7 @@ const FloatingElements = ({ darkMode }) => {
           💬 Chat with us
           <div style={{ position: "absolute", bottom: -5, right: 20, width: 10, height: 10, background: darkMode ? "rgba(0,0,0,0.85)" : "#fff", transform: "rotate(45deg)", borderRight: `1px solid ${darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)"}`, borderBottom: `1px solid ${darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)"}` }} />
         </div>}
-        <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer" data-hover
+        <a href="https://wa.me/923097690424" target="_blank" rel="noopener noreferrer" data-hover
           style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 56, height: 56, borderRadius: "50%", background: "#25D366", color: "#fff", boxShadow: "0 4px 20px rgba(37,211,102,0.4)", animation: "waBounce 3s ease-in-out infinite", textDecoration: "none", fontSize: 26 }}>
           <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </a>
@@ -947,7 +964,7 @@ const Footer = ({ darkMode, setPage }) => (
         {[
           { label: "Services", links: SERVICES.slice(0, 4).map(s => ({ label: s.short, id: `service-${s.id}` })) },
           { label: "Company", links: [{ label: "About", id: "about" }, { label: "Portfolio", id: "portfolio" }, { label: "Contact", id: "contact" }] },
-          { label: "Contact", links: [{ label: "hello@stacksystems.pk", id: "contact" }, { label: "+92 300 0000000", id: "contact" }, { label: "Islamabad, PK", id: "contact" }] },
+          { label: "Contact", links: [{ label: "hello@stacksystems.pk", id: "contact" }, { label: "+92 309 7690424", id: "contact" }, { label: "Islamabad, PK", id: "contact" }] },
         ].map(col => (
           <div key={col.label}>
             <div style={{ color: "#fff", fontWeight: 700, fontSize: 13, letterSpacing: "1px", textTransform: "uppercase", marginBottom: 16 }}>{col.label}</div>
@@ -1070,7 +1087,35 @@ export default function App() {
       <Footer darkMode={darkMode} setPage={navigate} />
       <FloatingElements darkMode={darkMode} />
       <CookieConsent darkMode={darkMode} />
-      <style>{`*{margin:0;padding:0;box-sizing:border-box;cursor:none!important}body{cursor:none!important}button,a{cursor:none!important}::selection{background:rgba(37,99,235,0.3);color:inherit}::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(37,99,235,0.4);border-radius:3px}@font-face{font-display:swap}`}</style>
+      <style>{`
+*{margin:0;padding:0;box-sizing:border-box}
+@media(hover:hover)and(pointer:fine){*{cursor:none!important}body{cursor:none!important}button,a{cursor:none!important}}
+::selection{background:rgba(37,99,235,0.3);color:inherit}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(37,99,235,0.4);border-radius:3px}
+@font-face{font-display:swap}
+
+/* ── Mobile Responsive ── */
+@media(max-width:768px){
+  section{padding:60px 16px!important}
+  section>div{padding:0!important}
+  .services-grid{grid-template-columns:1fr!important}
+  .stats-grid{grid-template-columns:1fr!important}
+  .hero-grid{grid-template-columns:1fr!important;gap:32px!important}
+  .hero-visual{display:none!important}
+  .about-grid{grid-template-columns:1fr!important;gap:40px!important}
+  .contact-grid{grid-template-columns:1fr!important;gap:32px!important}
+  .footer-grid{grid-template-columns:1fr!important;gap:24px!important}
+  nav{padding:12px 16px!important}
+  .desktop-nav{display:none!important}
+  .mobile-menu-btn{display:flex!important}
+}
+@media(max-width:480px){
+  section{padding:48px 12px!important}
+  .services-grid{grid-template-columns:1fr!important}
+}
+      `}</style>
     </div>
   );
 }

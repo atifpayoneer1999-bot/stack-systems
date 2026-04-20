@@ -250,57 +250,7 @@ const ProcessStepper = ({ steps, color, darkMode }) => {
   );
 };
 
-/* ══════════════════════════════════════════════════════════
-   PRICING CARDS
-   ══════════════════════════════════════════════════════════ */
-const PricingCards = ({ pricing, darkMode, setPage }) => (
-  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, alignItems: 'stretch' }} className="stats-grid">
-    {pricing.map((plan, i) => (
-      <ScrollReveal key={plan.tier} delay={i * 0.12}>
-        <div style={{
-          position: 'relative', height: '100%',
-          background: darkMode ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.85)',
-          backdropFilter: 'blur(20px)',
-          border: `${plan.popular ? '2' : '1'}px solid ${plan.popular ? plan.color : darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)'}`,
-          borderRadius: 20, padding: 32, display: 'flex', flexDirection: 'column',
-          transform: plan.popular ? 'scale(1.05)' : 'none',
-          boxShadow: plan.popular ? `0 20px 60px ${plan.color}20` : 'none',
-          zIndex: plan.popular ? 2 : 1,
-        }}>
-          {plan.popular && (
-            <div style={{ position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)', background: `linear-gradient(135deg, ${plan.color}, ${plan.color}cc)`, padding: '4px 20px', borderRadius: 100, fontSize: 11, fontWeight: 700, color: '#fff', letterSpacing: '1px', textTransform: 'uppercase' }}>
-              Most Popular
-            </div>
-          )}
-          <div style={{ fontSize: 13, fontWeight: 700, color: plan.color, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: 8 }}>{plan.tier}</div>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 4 }}>
-            <span style={{ fontSize: 42, fontWeight: 900, fontFamily: "'Syne', sans-serif", color: darkMode ? '#fff' : '#0A0F2C' }}>{plan.price}</span>
-          </div>
-          <div style={{ fontSize: 13, color: darkMode ? 'rgba(255,255,255,0.4)' : 'rgba(10,15,44,0.4)', marginBottom: 28 }}>{plan.period}</div>
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 28 }}>
-            {plan.features.map(f => (
-              <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{ width: 20, height: 20, borderRadius: '50%', background: `${plan.color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Icon name="check" size={11} style={{ color: plan.color }} />
-                </div>
-                <span style={{ fontSize: 14, color: darkMode ? 'rgba(255,255,255,0.7)' : 'rgba(10,15,44,0.7)' }}>{f}</span>
-              </div>
-            ))}
-          </div>
-          <RippleButton onClick={() => setPage('contact')} style={{
-            background: plan.popular ? `linear-gradient(135deg, ${plan.color}, ${plan.color}cc)` : 'transparent',
-            border: plan.popular ? 'none' : `1px solid ${plan.color}50`,
-            padding: '14px', borderRadius: 12, color: plan.popular ? '#fff' : plan.color,
-            fontWeight: 700, fontSize: 15, width: '100%',
-            boxShadow: plan.popular ? `0 8px 24px ${plan.color}30` : 'none',
-          }}>
-            Get Started
-          </RippleButton>
-        </div>
-      </ScrollReveal>
-    ))}
-  </div>
-);
+
 
 /* ══════════════════════════════════════════════════════════
    FAQ ACCORDION
@@ -723,22 +673,7 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
         </div>
       </Section>
 
-      {/* ═══ PRICING ═══ */}
-      <Section darkMode={c}>
-        <ScrollReveal><SectionTag label="Pricing" darkMode={c} /></ScrollReveal>
-        <ScrollReveal delay={0.1}>
-          <SectionTitle darkMode={c}>
-            Transparent{' '}
-            <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Pricing</span>
-          </SectionTitle>
-        </ScrollReveal>
-        <ScrollReveal delay={0.15}>
-          <p style={{ color: c ? 'rgba(255,255,255,0.55)' : 'rgba(10,15,44,0.55)', fontSize: 16, maxWidth: 480, marginBottom: 48, lineHeight: 1.8 }}>
-            Choose the plan that fits your needs. Custom quotes available for unique projects.
-          </p>
-        </ScrollReveal>
-        <PricingCards pricing={data.pricing} darkMode={c} setPage={setPage} />
-      </Section>
+
 
       {/* ═══ FAQ ═══ */}
       <Section darkMode={c} style={{ background: c ? '#070B1F' : '#EEF2FF' }}>
