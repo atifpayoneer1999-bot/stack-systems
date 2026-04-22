@@ -56,23 +56,25 @@ export const CustomCursor = () => {
 export const GlassCard = ({ children, darkMode, style = {}, onClick, hover = true, className = '' }) => {
   const [hov, setHov] = useState(false);
   const cardRef = useRef(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = useCallback((e) => {
     if (!hover || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
+    setPos({ x, y });
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
     const rotateX = ((y - centerY) / centerY) * -8;
     const rotateY = ((x - centerX) / centerX) * 8;
-    cardRef.current.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
   }, [hover]);
 
   const handleMouseLeave = useCallback(() => {
     setHov(false);
     if (cardRef.current) {
-      cardRef.current.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
+      cardRef.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
     }
   }, []);
 
@@ -86,24 +88,45 @@ export const GlassCard = ({ children, darkMode, style = {}, onClick, hover = tru
       data-hover={hover ? '' : undefined}
       className={`tilt-card ${className}`}
       style={{
+        position: 'relative',
         background: darkMode
-          ? (hov ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.04)')
+          ? (hov ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.02)')
           : (hov ? 'rgba(255,255,255,1)' : 'rgba(255,255,255,0.85)'),
         backdropFilter: 'blur(20px)',
         border: `1px solid ${darkMode
-          ? (hov ? 'rgba(37,99,235,0.3)' : 'rgba(255,255,255,0.08)')
-          : (hov ? 'rgba(37,99,235,0.3)' : 'rgba(0,0,0,0.06)')}`,
+          ? (hov ? 'rgba(37,99,235,0.5)' : 'rgba(255,255,255,0.08)')
+          : (hov ? 'rgba(37,99,235,0.4)' : 'rgba(0,0,0,0.06)')}`,
         borderRadius: 16,
-        transition: 'all 0.3s ease, transform 0.15s ease',
+        transition: hov ? "background 0.3s ease, border 0.3s ease, box-shadow 0.3s ease" : "all 0.4s ease",
+        transformStyle: "preserve-3d",
         boxShadow: hov
-          ? (darkMode ? '0 20px 60px rgba(0,0,0,0.4)' : '0 20px 60px rgba(37,99,235,0.12)')
+          ? (darkMode ? '0 20px 60px rgba(0,0,0,0.4), 0 0 20px rgba(37,99,235,0.2)' : '0 20px 60px rgba(37,99,235,0.12), 0 0 20px rgba(37,99,235,0.1)')
           : 'none',
         cursor: onClick ? 'pointer' : 'default',
         willChange: 'transform',
+        overflow: 'hidden',
         ...style,
       }}
     >
-      {children}
+      {hover && hov && (
+        <div
+          style={{
+            position: 'absolute',
+            pointerEvents: 'none',
+            top: pos.y,
+            left: pos.x,
+            width: '300px',
+            height: '300px',
+            background: darkMode ? 'radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 60%)' : 'radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 60%)',
+            transform: 'translate(-50%, -50%)',
+            zIndex: 0,
+            transition: 'opacity 0.3s ease',
+          }}
+        />
+      )}
+      <div style={{ position: 'relative', zIndex: 1, height: '100%' }}>
+        {children}
+      </div>
     </div>
   );
 };
@@ -146,7 +169,7 @@ export const RippleButton = ({ children, onClick, style = {}, className = '', ..
 
 // ─── SECTION WRAPPERS ─────────────────────────────────────
 export const Section = ({ children, darkMode, style = {}, id }) => (
-  <section id={id} style={{ padding: '100px 40px', background: darkMode ? '#0A0F2C' : '#F8FAFF', ...style }}>
+  <section id={id} style={{ padding: '100px 40px', background: darkMode ? '#120919' : '#F8FAFF', ...style }}>
     <div style={{ maxWidth: 1200, margin: '0 auto' }}>{children}</div>
   </section>
 );
@@ -159,7 +182,7 @@ export const SectionTag = ({ label, darkMode }) => (
 );
 
 export const SectionTitle = ({ children, darkMode }) => (
-  <h2 style={{ fontSize: 'clamp(28px, 4vw, 52px)', fontWeight: 900, fontFamily: "'Syne', sans-serif", color: darkMode ? '#fff' : '#0A0F2C', letterSpacing: '-1.5px', lineHeight: 1.1, marginBottom: 20 }}>
+  <h2 style={{ fontSize: 'clamp(28px, 4vw, 52px)', fontWeight: 900, fontFamily: "'Outfit', sans-serif", color: darkMode ? '#fff' : '#120919', letterSpacing: '-1.5px', lineHeight: 1.1, marginBottom: 20 }}>
     {children}
   </h2>
 );
@@ -190,15 +213,15 @@ export const CountUpNumber = ({ end, suffix = '', darkMode, label, large = false
       <div className="counter-value" style={{
         fontSize: large ? 48 : 28,
         fontWeight: 900,
-        fontFamily: "'Syne', sans-serif",
+        fontFamily: "'Outfit', sans-serif",
         ...(large
           ? { background: 'linear-gradient(135deg,#2563EB,#06B6D4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
-          : { color: darkMode ? '#fff' : '#0A0F2C' }
+          : { color: darkMode ? '#fff' : '#120919' }
         ),
       }}>
         {count}{suffix}
       </div>
-      <div style={{ fontSize: large ? 14 : 12, color: darkMode ? 'rgba(255,255,255,0.5)' : 'rgba(10,15,44,0.5)', letterSpacing: '0.5px', marginTop: large ? 4 : 0 }}>{label}</div>
+      <div style={{ fontSize: large ? 14 : 12, color: darkMode ? 'rgba(255,255,255,0.5)' : 'rgba(18,9,25,0.5)', letterSpacing: '0.5px', marginTop: large ? 4 : 0 }}>{label}</div>
     </div>
   );
 };

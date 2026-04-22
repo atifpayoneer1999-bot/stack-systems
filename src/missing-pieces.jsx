@@ -62,8 +62,8 @@ export const TypewriterHeadline = ({ darkMode }) => {
     <h1 style={{
       fontSize: "clamp(40px, 5vw, 72px)",
       fontWeight: 900,
-      fontFamily: "'Syne', sans-serif",
-      color: c ? "#fff" : "#0A0F2C",
+      fontFamily: "'Outfit', sans-serif",
+      color: c ? "#D1D5DB" : "#120919",
       lineHeight: 1.05,
       letterSpacing: "-2px",
       marginBottom: 24,
@@ -142,15 +142,15 @@ const StatCard = ({ num, label, darkMode }) => {
       <div style={{
         fontSize: 28,
         fontWeight: 900,
-        fontFamily: "'Syne', sans-serif",
-        color: c ? "#fff" : "#0A0F2C",
+        fontFamily: "'Outfit', sans-serif",
+        color: c ? "#D1D5DB" : "#120919",
         fontVariantNumeric: "tabular-nums",
       }}>
         {count}{suffix}
       </div>
       <div style={{
         fontSize: 12,
-        color: c ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.5)",
+        color: c ? "rgba(255,255,255,0.5)" : "rgba(18,9,25,0.5)",
         letterSpacing: "0.5px",
         marginTop: 2,
       }}>
@@ -269,7 +269,7 @@ export const TestimonialsSection = ({ darkMode }) => {
   return (
     <section style={{
       padding: "100px 40px",
-      background: c ? "#070B1F" : "#EEF2FF",
+      background: c ? "#1A0C27" : "#EEF2FF",
       overflow: "hidden",
     }}>
       <div style={{ maxWidth: 1200, margin: "0 auto" }}>
@@ -289,8 +289,8 @@ export const TestimonialsSection = ({ darkMode }) => {
             </div>
             <h2 style={{
               fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 900,
-              fontFamily: "'Syne', sans-serif",
-              color: c ? "#fff" : "#0A0F2C",
+              fontFamily: "'Outfit', sans-serif",
+              color: c ? "#D1D5DB" : "#120919",
               letterSpacing: "-1.5px", lineHeight: 1.1, marginBottom: 0,
             }}>
               What Our Clients{" "}
@@ -308,7 +308,7 @@ export const TestimonialsSection = ({ darkMode }) => {
                 borderRadius: 4,
                 border: "none",
                 cursor: "pointer",
-                background: active === i ? "#2563EB" : c ? "rgba(255,255,255,0.15)" : "rgba(10,15,44,0.15)",
+                background: active === i ? "#2563EB" : c ? "rgba(255,255,255,0.15)" : "rgba(18,9,25,0.15)",
                 transition: "all 0.35s ease",
                 padding: 0,
               }} />
@@ -351,7 +351,7 @@ export const TestimonialsSection = ({ darkMode }) => {
             {/* Quote */}
             <p style={{
               fontSize: "clamp(15px, 2vw, 19px)",
-              color: c ? "rgba(255,255,255,0.85)" : "rgba(10,15,44,0.85)",
+              color: c ? "rgba(255,255,255,0.85)" : "rgba(18,9,25,0.85)",
               lineHeight: 1.8,
               fontStyle: "italic",
               marginBottom: 32,
@@ -366,13 +366,13 @@ export const TestimonialsSection = ({ darkMode }) => {
                 width: 52, height: 52, borderRadius: "50%",
                 background: `linear-gradient(135deg, ${t.color}, ${t.color}88)`,
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 18, fontWeight: 800, color: "#fff",
-                fontFamily: "'Syne', sans-serif", flexShrink: 0,
+                fontSize: 18, fontWeight: 800, color: "#D1D5DB",
+                fontFamily: "'Outfit', sans-serif", flexShrink: 0,
               }}>
                 {t.initials}
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 15, color: c ? "#fff" : "#0A0F2C" }}>{t.name}</div>
+                <div style={{ fontWeight: 700, fontSize: 15, color: c ? "#D1D5DB" : "#120919" }}>{t.name}</div>
                 <div style={{ fontSize: 12, color: t.color, fontWeight: 600 }}>{t.role} — {t.company}</div>
               </div>
               {/* Nav arrows */}
@@ -380,24 +380,24 @@ export const TestimonialsSection = ({ darkMode }) => {
                 <button onClick={() => goTo((active - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)} style={{
                   width: 40, height: 40, borderRadius: "50%", border: `1px solid ${c ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"}`,
                   background: "transparent", cursor: "pointer",
-                  color: c ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)",
+                  color: c ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)",
                   display: "flex", alignItems: "center", justifyContent: "center",
                   transition: "all 0.2s",
                 }}
                   onMouseEnter={e => { e.currentTarget.style.background = "#2563EB"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "#2563EB"; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = c ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)"; e.currentTarget.style.borderColor = c ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = c ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)"; e.currentTarget.style.borderColor = c ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"; }}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="15 18 9 12 15 6" /></svg>
                 </button>
                 <button onClick={() => goTo((active + 1) % TESTIMONIALS.length)} style={{
                   width: 40, height: 40, borderRadius: "50%", border: `1px solid ${c ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"}`,
                   background: "transparent", cursor: "pointer",
-                  color: c ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)",
+                  color: c ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)",
                   display: "flex", alignItems: "center", justifyContent: "center",
                   transition: "all 0.2s",
                 }}
                   onMouseEnter={e => { e.currentTarget.style.background = "#2563EB"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "#2563EB"; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = c ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)"; e.currentTarget.style.borderColor = c ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = c ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)"; e.currentTarget.style.borderColor = c ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"; }}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6" /></svg>
                 </button>
@@ -425,13 +425,13 @@ export const TestimonialsSection = ({ darkMode }) => {
                 width: 32, height: 32, borderRadius: "50%",
                 background: `linear-gradient(135deg, ${tm.color}, ${tm.color}88)`,
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 11, fontWeight: 800, color: "#fff", flexShrink: 0,
+                fontSize: 11, fontWeight: 800, color: "#D1D5DB", flexShrink: 0,
               }}>
                 {tm.initials}
               </div>
               <div style={{ textAlign: "left" }}>
-                <div style={{ fontSize: 12, fontWeight: 600, color: c ? "#fff" : "#0A0F2C", whiteSpace: "nowrap" }}>{tm.name}</div>
-                <div style={{ fontSize: 10, color: c ? "rgba(255,255,255,0.4)" : "rgba(10,15,44,0.4)", whiteSpace: "nowrap" }}>{tm.company}</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: c ? "#D1D5DB" : "#120919", whiteSpace: "nowrap" }}>{tm.name}</div>
+                <div style={{ fontSize: 10, color: c ? "rgba(255,255,255,0.4)" : "rgba(18,9,25,0.4)", whiteSpace: "nowrap" }}>{tm.company}</div>
               </div>
             </button>
           ))}
@@ -505,7 +505,7 @@ export const PortfolioLightbox = ({ item, onClose, darkMode }) => {
             position: "absolute", top: 16, right: 16,
             width: 36, height: 36, borderRadius: "50%",
             background: "rgba(0,0,0,0.3)", border: "none", cursor: "pointer",
-            color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
+            color: "#D1D5DB", display: "flex", alignItems: "center", justifyContent: "center",
             backdropFilter: "blur(8px)",
           }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -518,7 +518,7 @@ export const PortfolioLightbox = ({ item, onClose, darkMode }) => {
             background: item.color, borderRadius: 100,
             padding: "4px 14px",
           }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: "#fff", letterSpacing: "0.5px" }}>{item.tag}</span>
+            <span style={{ fontSize: 11, fontWeight: 700, color: "#D1D5DB", letterSpacing: "0.5px" }}>{item.tag}</span>
           </div>
         </div>
 
@@ -526,15 +526,15 @@ export const PortfolioLightbox = ({ item, onClose, darkMode }) => {
         <div style={{ padding: "28px 32px 32px" }}>
           <div style={{ fontSize: 12, color: item.color, fontWeight: 700, letterSpacing: "0.5px", marginBottom: 8 }}>{item.cat}</div>
           <h3 style={{
-            fontFamily: "'Syne', sans-serif", fontWeight: 900,
+            fontFamily: "'Outfit', sans-serif", fontWeight: 900,
             fontSize: 26, letterSpacing: "-0.5px",
-            color: c ? "#fff" : "#0A0F2C", marginBottom: 16,
+            color: c ? "#D1D5DB" : "#120919", marginBottom: 16,
           }}>
             {item.title}
           </h3>
           <p style={{
             fontSize: 15, lineHeight: 1.8,
-            color: c ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)",
+            color: c ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)",
             marginBottom: 28,
           }}>
             {item.description || "A cutting-edge project delivered by Stack Systems — combining design excellence, technical precision, and measurable results for our client."}
@@ -557,8 +557,8 @@ export const PortfolioLightbox = ({ item, onClose, darkMode }) => {
                 borderRight: i < 2 ? `1px solid ${c ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)"}` : "none",
                 background: c ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)",
               }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: c ? "#fff" : "#0A0F2C" }}>{stat.value}</div>
-                <div style={{ fontSize: 11, color: c ? "rgba(255,255,255,0.4)" : "rgba(10,15,44,0.4)", marginTop: 2 }}>{stat.label}</div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: c ? "#D1D5DB" : "#120919" }}>{stat.value}</div>
+                <div style={{ fontSize: 11, color: c ? "rgba(255,255,255,0.4)" : "rgba(18,9,25,0.4)", marginTop: 2 }}>{stat.label}</div>
               </div>
             ))}
           </div>
@@ -569,7 +569,7 @@ export const PortfolioLightbox = ({ item, onClose, darkMode }) => {
               flex: 1, padding: "13px",
               background: `linear-gradient(135deg, ${item.color}, ${item.color}cc)`,
               border: "none", cursor: "pointer", borderRadius: 10,
-              color: "#fff", fontWeight: 700, fontSize: 14,
+              color: "#D1D5DB", fontWeight: 700, fontSize: 14,
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
             }}>
               View Live Project
@@ -583,7 +583,7 @@ export const PortfolioLightbox = ({ item, onClose, darkMode }) => {
               background: "transparent",
               border: `1px solid ${c ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"}`,
               cursor: "pointer", borderRadius: 10,
-              color: c ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)",
+              color: c ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)",
               fontWeight: 600, fontSize: 14, fontFamily: "inherit",
             }}>
               Close
@@ -621,8 +621,8 @@ export const ContactInfoPanel = ({ darkMode }) => {
 
       <h2 style={{
         fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 900,
-        fontFamily: "'Syne', sans-serif",
-        color: c ? "#fff" : "#0A0F2C",
+        fontFamily: "'Outfit', sans-serif",
+        color: c ? "#D1D5DB" : "#120919",
         letterSpacing: "-1.5px", lineHeight: 1.1, marginBottom: 16,
       }}>
         Let's Build Something<br />
@@ -631,7 +631,7 @@ export const ContactInfoPanel = ({ darkMode }) => {
         </span>
       </h2>
 
-      <p style={{ color: c ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", fontSize: 16, lineHeight: 1.9, marginBottom: 36 }}>
+      <p style={{ color: c ? "rgba(255,255,255,0.55)" : "rgba(18,9,25,0.55)", fontSize: 16, lineHeight: 1.9, marginBottom: 36 }}>
         Have a project in mind? We'd love to hear about it. Drop us a message and we'll get back to you within 24 hours.
       </p>
 
@@ -653,8 +653,8 @@ export const ContactInfoPanel = ({ darkMode }) => {
             </svg>
           </div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: 15, color: c ? "#fff" : "#0A0F2C" }}>{ct.label}</div>
-            <div style={{ fontSize: 12, color: c ? "rgba(255,255,255,0.45)" : "rgba(10,15,44,0.45)", marginTop: 2 }}>{ct.sub}</div>
+            <div style={{ fontWeight: 700, fontSize: 15, color: c ? "#D1D5DB" : "#120919" }}>{ct.label}</div>
+            <div style={{ fontSize: 12, color: c ? "rgba(255,255,255,0.45)" : "rgba(18,9,25,0.45)", marginTop: 2 }}>{ct.sub}</div>
           </div>
         </div>
       ))}
@@ -668,7 +668,7 @@ export const ContactInfoPanel = ({ darkMode }) => {
           display: "inline-flex", alignItems: "center", gap: 10,
           background: "#25D366",
           padding: "13px 24px", borderRadius: 12,
-          color: "#fff", fontWeight: 700, fontSize: 14,
+          color: "#D1D5DB", fontWeight: 700, fontSize: 14,
           textDecoration: "none",
           boxShadow: "0 8px 24px rgba(37,211,102,0.3)",
           marginTop: 8, marginBottom: 32,

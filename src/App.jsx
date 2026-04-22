@@ -193,31 +193,53 @@ const SERVICE_PAGES = {
 };
 
 // ─── HERO BACKGROUNDS ─────────────────────────────────────────────────────────
-const CodeRainBg = () => { const ref = useRef(null); useEffect(() => { const c = ref.current; if (!c) return; const ctx = c.getContext("2d"); let w=c.width=c.parentElement.offsetWidth, h=c.height=c.parentElement.offsetHeight; const cols=Math.floor(w/18), drops=Array(cols).fill(1), chars="const function return import export async await => {} () [] <> React Next.js Flutter Node".split(""); let raf; const draw=()=>{ctx.fillStyle="rgba(10,15,44,0.08)";ctx.fillRect(0,0,w,h);ctx.font="13px monospace";for(let i=0;i<drops.length;i++){ctx.fillStyle=`rgba(37,99,235,${Math.random()*0.5+0.1})`;ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);if(drops[i]*18>h&&Math.random()>0.975)drops[i]=0;drops[i]++;}raf=requestAnimationFrame(draw);}; draw(); return()=>cancelAnimationFrame(raf);},[]); return <canvas ref={ref} style={{position:"absolute",inset:0,opacity:0.6,pointerEvents:"none"}}/>; };
+const CodeRainBg = () => { const ref = useRef(null); useEffect(() => { const c = ref.current; if (!c) return; const ctx = c.getContext("2d"); let w=c.width=c.parentElement.offsetWidth, h=c.height=c.parentElement.offsetHeight; const cols=Math.floor(w/18), drops=Array(cols).fill(1), chars="const function return import export async await => {} () [] <> React Next.js Flutter Node".split(""); let raf; const draw=()=>{ctx.fillStyle="rgba(18,9,25,0.08)";ctx.fillRect(0,0,w,h);ctx.font="13px monospace";for(let i=0;i<drops.length;i++){ctx.fillStyle=`rgba(37,99,235,${Math.random()*0.5+0.1})`;ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);if(drops[i]*18>h&&Math.random()>0.975)drops[i]=0;drops[i]++;}raf=requestAnimationFrame(draw);}; draw(); return()=>cancelAnimationFrame(raf);},[]); return <canvas ref={ref} style={{position:"absolute",inset:0,opacity:0.6,pointerEvents:"none"}}/>; };
 const MorphBlobsBg = () => { const [t, setT] = useState(0); useEffect(() => { const id = setInterval(() => setT(p => p + 1), 50); return () => clearInterval(id); }, []); const blobs = [{color:"#EC4899",s:350,t:"10%",l:"60%"},{color:"#8B5CF6",s:280,t:"50%",l:"20%"},{color:"#2563EB",s:220,t:"30%",l:"75%"},{color:"#06B6D4",s:180,t:"70%",l:"50%"}]; return <div style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}>{blobs.map((b,i)=><div key={i} style={{position:"absolute",width:b.s,height:b.s,top:b.t,left:b.l,background:`radial-gradient(circle,${b.color}20 0%,transparent 70%)`,filter:"blur(40px)",borderRadius:`${30+Math.sin(t*0.02+i)*20}% ${70-Math.sin(t*0.02+i)*20}% ${50+Math.cos(t*0.03+i)*20}% ${50-Math.cos(t*0.03+i)*20}%`,transform:`translate(${Math.sin(t*0.01+i)*30}px,${Math.cos(t*0.01+i)*20}px)`,transition:"border-radius 0.5s ease"}}/>)}</div>; };
 const FilmGrainBg = () => { const ref = useRef(null); useEffect(() => { const c = ref.current; if(!c) return; const ctx = c.getContext("2d"); c.width=200; c.height=200; let raf; const draw=()=>{const d=ctx.createImageData(200,200);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*40;d.data[i]=v;d.data[i+1]=v;d.data[i+2]=v;d.data[i+3]=30;}ctx.putImageData(d,0,0);raf=requestAnimationFrame(draw);}; draw(); return()=>cancelAnimationFrame(raf);},[]); return <div style={{position:"absolute",inset:0,pointerEvents:"none",overflow:"hidden"}}><canvas ref={ref} style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:0.5,imageRendering:"pixelated"}}/><div style={{position:"absolute",top:0,left:0,right:0,height:40,background:"linear-gradient(to bottom,rgba(0,0,0,0.4),transparent)"}}/><div style={{position:"absolute",bottom:0,left:0,right:0,height:40,background:"linear-gradient(to top,rgba(0,0,0,0.4),transparent)"}}/><div style={{position:"absolute",inset:0,background:"linear-gradient(135deg,rgba(245,158,11,0.08),rgba(139,92,246,0.06))"}}/></div>; };
-const OrbitingIconsBg = () => { const [rot, setRot] = useState(0); useEffect(() => { const id = setInterval(() => setRot(r => r + 0.5), 30); return () => clearInterval(id); }, []); const platforms=[{n:"FB",c:"#1877F2",o:140,s:0},{n:"IG",c:"#E4405F",o:140,s:51},{n:"LI",c:"#0A66C2",o:140,s:103},{n:"G",c:"#4285F4",o:200,s:30},{n:"TT",c:"#EE1D52",o:200,s:102},{n:"SC",c:"#FFFC00",o:200,s:174},{n:"WA",c:"#25D366",o:200,s:246}]; return <div style={{position:"absolute",right:"8%",top:"50%",transform:"translateY(-50%)",width:420,height:420,pointerEvents:"none"}}><div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:64,height:64,borderRadius:"50%",background:"linear-gradient(135deg,#10B981,#06B6D4)",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 0 40px rgba(16,185,129,0.3)"}}><Icon name="trending_up" size={28}/></div><div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:280,height:280,borderRadius:"50%",border:"1px solid rgba(255,255,255,0.06)"}}/><div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:400,height:400,borderRadius:"50%",border:"1px solid rgba(255,255,255,0.04)"}}/>{platforms.map((p,i)=>{const angle=((rot+(p.s*(360/7)))/180)*Math.PI;const x=Math.cos(angle)*p.o;const y=Math.sin(angle)*p.o;return <div key={i} style={{position:"absolute",top:"50%",left:"50%",transform:`translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,width:36,height:36,borderRadius:"50%",background:p.c,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:900,color:"#fff",boxShadow:`0 0 16px ${p.c}50`}}>{p.n}</div>;})}</div>; };
+const OrbitingIconsBg = () => { const [rot, setRot] = useState(0); useEffect(() => { const id = setInterval(() => setRot(r => r + 0.5), 30); return () => clearInterval(id); }, []); const platforms=[{n:"FB",c:"#1877F2",o:140,s:0},{n:"IG",c:"#E4405F",o:140,s:51},{n:"LI",c:"#0A66C2",o:140,s:103},{n:"G",c:"#4285F4",o:200,s:30},{n:"TT",c:"#EE1D52",o:200,s:102},{n:"SC",c:"#FFFC00",o:200,s:174},{n:"WA",c:"#25D366",o:200,s:246}]; return <div style={{position:"absolute",right:"8%",top:"50%",transform:"translateY(-50%)",width:420,height:420,pointerEvents:"none"}}><div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:64,height:64,borderRadius:"50%",background:"linear-gradient(135deg,#10B981,#06B6D4)",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 0 40px rgba(16,185,129,0.3)"}}><Icon name="trending_up" size={28}/></div><div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:280,height:280,borderRadius:"50%",border:"1px solid rgba(255,255,255,0.06)"}}/><div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:400,height:400,borderRadius:"50%",border:"1px solid rgba(255,255,255,0.04)"}}/>{platforms.map((p,i)=>{const angle=((rot+(p.s*(360/7)))/180)*Math.PI;const x=Math.cos(angle)*p.o;const y=Math.sin(angle)*p.o;return <div key={i} style={{position:"absolute",top:"50%",left:"50%",transform:`translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,width:36,height:36,borderRadius:"50%",background:p.c,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:900,color: "#D1D5DB",boxShadow:`0 0 16px ${p.c}50`}}>{p.n}</div>;})}</div>; };
 const RankingsBg = () => { const results=[{rank:1,width:"92%"},{rank:2,width:"80%"},{rank:3,width:"72%"},{rank:4,width:"65%"},{rank:5,width:"58%"}]; return <div style={{position:"absolute",right:"6%",top:"50%",transform:"translateY(-50%)",width:320,pointerEvents:"none",opacity:0.5}}>{results.map((r,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:12,marginBottom:12}}><div style={{width:28,height:28,borderRadius:6,background:i===0?"rgba(239,68,68,0.2)":"rgba(255,255,255,0.04)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,fontWeight:800,color:i===0?"#EF4444":"rgba(255,255,255,0.3)",border:i===0?"1px solid rgba(239,68,68,0.3)":"1px solid rgba(255,255,255,0.06)"}}>{r.rank}</div><div style={{flex:1,height:8,background:"rgba(255,255,255,0.04)",borderRadius:4,overflow:"hidden"}}><div style={{height:"100%",width:r.width,background:i===0?"linear-gradient(90deg,#EF4444,#F59E0B)":`rgba(255,255,255,${0.15-i*0.025})`,borderRadius:4}}/></div>{i===0&&<div style={{color:"#10B981",fontSize:12,fontWeight:800}}>▲</div>}</div>)}</div>; };
 const HERO_BGS = {development:CodeRainBg,design:MorphBlobsBg,video:FilmGrainBg,marketing:OrbitingIconsBg,seo:RankingsBg};
 
 // ─── PROCESS STEPPER ──────────────────────────────────────────────────────────
-const ProcessStepper = ({steps,color,darkMode}) => {
+const ProcessStepper = ({ steps, color, darkMode }) => {
   const [active, setActive] = useState(0);
-  useEffect(() => { const id = setInterval(() => setActive(p => (p+1) % steps.length), 3000); return () => clearInterval(id); }, [steps.length]);
+  useEffect(() => { const id = setInterval(() => setActive(p => (p + 1) % steps.length), 3000); return () => clearInterval(id); }, [steps.length]);
   const c = darkMode;
-  return <div><div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:0,marginBottom:48,overflowX:"auto",padding:"0 16px"}}>{steps.map((s,i) => <div key={s.step} style={{display:"flex",alignItems:"center"}}><div onClick={()=>setActive(i)} style={{width:72,height:72,borderRadius:"50%",cursor:"pointer",background:active===i?`linear-gradient(135deg,${color},${color}bb)`:c?"rgba(255,255,255,0.04)":"rgba(0,0,0,0.04)",border:`2px solid ${active===i?color:c?"rgba(255,255,255,0.08)":"rgba(0,0,0,0.08)"}`,display:"flex",alignItems:"center",justifyContent:"center",color:active===i?"#fff":c?"rgba(255,255,255,0.4)":"rgba(10,15,44,0.4)",transition:"all 0.4s ease",flexShrink:0,transform:active===i?"scale(1.1)":"scale(1)"}}><Icon name={s.icon} size={22}/></div>{i<steps.length-1 && <div style={{width:60,height:2,background:c?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.06)",position:"relative",flexShrink:0}}><div style={{height:"100%",width:active>i?"100%":"0%",background:color,borderRadius:2,transition:"width 0.5s"}}/></div>}</div>)}</div><div style={{textAlign:"center",maxWidth:500,margin:"0 auto"}}><div style={{fontSize:13,fontWeight:700,color,letterSpacing:"1px",textTransform:"uppercase",marginBottom:8}}>Step {active+1}</div><h3 style={{fontFamily:"'Syne', sans-serif",fontWeight:800,fontSize:24,color:c?"#fff":"#0A0F2C",marginBottom:12}}>{steps[active].step}</h3><p style={{fontSize:15,color:c?"rgba(255,255,255,0.6)":"rgba(10,15,44,0.6)",lineHeight:1.7}}>{steps[active].desc}</p></div></div>;
+  return (
+    <div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", maxWidth: 600, margin: "0 auto 48px", padding: "0 16px" }}>
+        {steps.map((s, i) => (
+          <div key={s.step} style={{ display: "flex", alignItems: "center", flex: i < steps.length - 1 ? 1 : 0 }}>
+            <div onClick={() => setActive(i)} style={{ width: 72, height: 72, borderRadius: "50%", cursor: "pointer", background: active === i ? `linear-gradient(135deg,${color},${color}bb)` : c ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.04)", border: `2px solid ${active === i ? color : c ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`, display: "flex", alignItems: "center", justifyContent: "center", color: active === i ? "#fff" : c ? "rgba(255,255,255,0.4)" : "rgba(18,9,25,0.4)", transition: "all 0.4s ease", flexShrink: 0, transform: active === i ? "scale(1.1)" : "scale(1)" }}>
+              <Icon name={s.icon} size={22} />
+            </div>
+            {i < steps.length - 1 && (
+              <div style={{ flex: 1, minWidth: 12, height: 2, background: c ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)", position: "relative" }}>
+                <div style={{ height: "100%", width: active > i ? "100%" : "0%", background: color, borderRadius: 2, transition: "width 0.5s" }} />
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <div style={{ textAlign: "center", maxWidth: 500, margin: "0 auto" }}>
+        <div style={{ fontSize: 13, fontWeight: 700, color, letterSpacing: "1px", textTransform: "uppercase", marginBottom: 8 }}>Step {active + 1}</div>
+        <h3 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: 24, color: c ? "#D1D5DB" : "#120919", marginBottom: 12 }}>{steps[active].step}</h3>
+        <p style={{ fontSize: 15, color: c ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)", lineHeight: 1.7 }}>{steps[active].desc}</p>
+      </div>
+    </div>
+  );
 };
 
 
 
 // ─── FAQ ACCORDION ────────────────────────────────────────────────────────────
-const FAQAccordion = ({faqs,color,darkMode}) => { const [open, setOpen] = useState(null); return <div style={{display:"flex",flexDirection:"column",gap:12,maxWidth:800}}>{faqs.map((f,i) => <GlassCard key={i} darkMode={darkMode} hover={false} onClick={()=>setOpen(open===i?null:i)} style={{padding:0,cursor:"pointer",overflow:"hidden"}}><div style={{padding:"20px 24px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16}}><span style={{fontWeight:700,fontSize:15,color:darkMode?"#fff":"#0A0F2C",flex:1}}>{f.q}</span><div style={{color,flexShrink:0,transform:open===i?"rotate(180deg)":"rotate(0)",transition:"transform 0.3s"}}><Icon name="chevron_down" size={18}/></div></div>{open===i && <div style={{padding:"0 24px 20px",fontSize:14,color:darkMode?"rgba(255,255,255,0.6)":"rgba(10,15,44,0.6)",lineHeight:1.8,borderTop:`1px solid ${darkMode?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.06)"}`,paddingTop:16}}>{f.a}</div>}</GlassCard>)}</div>; };
+const FAQAccordion = ({faqs,color,darkMode}) => { const [open, setOpen] = useState(null); return <div style={{display:"flex",flexDirection:"column",gap:12,maxWidth:800}}>{faqs.map((f,i) => <GlassCard key={i} darkMode={darkMode} hover={false} onClick={()=>setOpen(open===i?null:i)} style={{padding:0,cursor:"pointer",overflow:"hidden"}}><div style={{padding:"20px 24px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16}}><span style={{fontWeight:700,fontSize:15,color: darkMode ? "#D1D5DB":"#120919",flex:1}}>{f.q}</span><div style={{color,flexShrink:0,transform:open===i?"rotate(180deg)":"rotate(0)",transition:"transform 0.3s"}}><Icon name="chevron_down" size={18}/></div></div>{open===i && <div style={{padding:"0 24px 20px",fontSize:14,color:darkMode?"rgba(255,255,255,0.6)":"rgba(18,9,25,0.6)",lineHeight:1.8,borderTop:`1px solid ${darkMode?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.06)"}`,paddingTop:16}}>{f.a}</div>}</GlassCard>)}</div>; };
 
 // ─── BEFORE/AFTER SLIDER ──────────────────────────────────────────────────────
-const BeforeAfterSlider = ({items,darkMode}) => { const [idx,setIdx] = useState(0); const [pos,setPos] = useState(50); const ref = useRef(null); const dragging = useRef(false); const handleMove = (clientX) => { if(!ref.current) return; const r=ref.current.getBoundingClientRect(); setPos(Math.max(2,Math.min(98,((clientX-r.left)/r.width)*100))); }; useEffect(()=>{const up=()=>{dragging.current=false;};window.addEventListener("mouseup",up);return()=>window.removeEventListener("mouseup",up);},[]);const item=items[idx]; const c=darkMode;return <div><div style={{display:"flex",gap:12,marginBottom:32,justifyContent:"center"}}>{items.map((it,i)=><button key={it.label} onClick={()=>{setIdx(i);setPos(50);}} style={{padding:"10px 24px",borderRadius:100,fontWeight:700,fontSize:14,cursor:"pointer",border:"none",background:idx===i?"linear-gradient(135deg,#F59E0B,#EC4899)":c?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.05)",color:idx===i?"#fff":c?"rgba(255,255,255,0.6)":"rgba(10,15,44,0.6)",transition:"all 0.3s",fontFamily:"inherit"}}>{it.label}</button>)}</div><div ref={ref} onMouseMove={e=>{if(dragging.current)handleMove(e.clientX);}} onTouchMove={e=>handleMove(e.touches[0].clientX)} style={{position:"relative",maxWidth:800,margin:"0 auto",borderRadius:20,overflow:"hidden",height:380,userSelect:"none",border:`1px solid ${c?"rgba(255,255,255,0.08)":"rgba(0,0,0,0.06)"}`,boxShadow:c?"0 20px 60px rgba(0,0,0,0.5)":"0 20px 60px rgba(0,0,0,0.1)"}}><div style={{position:"absolute",inset:0,background:item.after.gradient}}><div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16}}><div style={{fontSize:14,fontWeight:800,letterSpacing:"3px",color:"rgba(255,255,255,0.9)",textTransform:"uppercase"}}>{item.after.text}</div><div style={{display:"flex",gap:8,alignItems:"flex-end",height:100}}>{item.after.bars.map((h,i)=><div key={i} style={{width:32,height:`${h}%`,background:"rgba(255,255,255,0.3)",borderRadius:6}}/>)}</div><div style={{fontSize:12,color:"rgba(255,255,255,0.6)",fontWeight:600}}>AFTER</div></div></div><div style={{position:"absolute",inset:0,background:item.before.gradient,clipPath:`inset(0 ${100-pos}% 0 0)`}}><div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16}}><div style={{fontSize:14,fontWeight:800,letterSpacing:"3px",color:"rgba(255,255,255,0.5)",textTransform:"uppercase"}}>{item.before.text}</div><div style={{display:"flex",gap:8,alignItems:"flex-end",height:100}}>{item.before.bars.map((h,i)=><div key={i} style={{width:32,height:`${h}%`,background:"rgba(255,255,255,0.15)",borderRadius:6}}/>)}</div><div style={{fontSize:12,color:"rgba(255,255,255,0.4)",fontWeight:600}}>BEFORE</div></div></div><div onMouseDown={()=>{dragging.current=true;}} onTouchStart={()=>{dragging.current=true;}} style={{position:"absolute",top:0,bottom:0,left:`${pos}%`,transform:"translateX(-50%)",width:4,background:"#fff",cursor:"ew-resize",zIndex:10,boxShadow:"0 0 20px rgba(0,0,0,0.4)"}}><div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:44,height:44,borderRadius:"50%",background:"#fff",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 4px 20px rgba(0,0,0,0.3)"}}><div style={{display:"flex",gap:4}}><div style={{width:2,height:16,background:"#333",borderRadius:2}}/><div style={{width:2,height:16,background:"#333",borderRadius:2}}/></div></div></div><div style={{position:"absolute",top:16,left:20,fontSize:11,fontWeight:700,letterSpacing:"2px",color:"rgba(255,255,255,0.4)",textTransform:"uppercase",zIndex:5}}>Before</div><div style={{position:"absolute",top:16,right:20,fontSize:11,fontWeight:700,letterSpacing:"2px",color:"rgba(255,255,255,0.7)",textTransform:"uppercase",zIndex:5}}>After</div></div><p style={{textAlign:"center",marginTop:20,fontSize:13,color:c?"rgba(255,255,255,0.4)":"rgba(10,15,44,0.4)",fontStyle:"italic"}}>← Drag the slider to compare →</p></div>; };
+const BeforeAfterSlider = ({items,darkMode}) => { const [idx,setIdx] = useState(0); const [pos,setPos] = useState(50); const ref = useRef(null); const dragging = useRef(false); const handleMove = (clientX) => { if(!ref.current) return; const r=ref.current.getBoundingClientRect(); setPos(Math.max(2,Math.min(98,((clientX-r.left)/r.width)*100))); }; useEffect(()=>{const up=()=>{dragging.current=false;};window.addEventListener("mouseup",up);return()=>window.removeEventListener("mouseup",up);},[]);const item=items[idx]; const c=darkMode;return <div><div style={{display:"flex",gap:12,marginBottom:32,justifyContent:"center"}}>{items.map((it,i)=><button key={it.label} onClick={()=>{setIdx(i);setPos(50);}} style={{padding:"10px 24px",borderRadius:100,fontWeight:700,fontSize:14,cursor:"pointer",border:"none",background:idx===i?"linear-gradient(135deg,#F59E0B,#EC4899)":c?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.05)",color:idx===i?"#fff":c?"rgba(255,255,255,0.6)":"rgba(18,9,25,0.6)",transition:"all 0.3s",fontFamily:"inherit"}}>{it.label}</button>)}</div><div ref={ref} onMouseMove={e=>{if(dragging.current)handleMove(e.clientX);}} onTouchMove={e=>handleMove(e.touches[0].clientX)} style={{position:"relative",maxWidth:800,margin:"0 auto",borderRadius:20,overflow:"hidden",height:380,userSelect:"none",border:`1px solid ${c?"rgba(255,255,255,0.08)":"rgba(0,0,0,0.06)"}`,boxShadow:c?"0 20px 60px rgba(0,0,0,0.5)":"0 20px 60px rgba(0,0,0,0.1)"}}><div style={{position:"absolute",inset:0,background:item.after.gradient}}><div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16}}><div style={{fontSize:14,fontWeight:800,letterSpacing:"3px",color:"rgba(255,255,255,0.9)",textTransform:"uppercase"}}>{item.after.text}</div><div style={{display:"flex",gap:8,alignItems:"flex-end",height:100}}>{item.after.bars.map((h,i)=><div key={i} style={{width:32,height:`${h}%`,background:"rgba(255,255,255,0.3)",borderRadius:6}}/>)}</div><div style={{fontSize:12,color:"rgba(255,255,255,0.6)",fontWeight:600}}>AFTER</div></div></div><div style={{position:"absolute",inset:0,background:item.before.gradient,clipPath:`inset(0 ${100-pos}% 0 0)`}}><div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16}}><div style={{fontSize:14,fontWeight:800,letterSpacing:"3px",color:"rgba(255,255,255,0.5)",textTransform:"uppercase"}}>{item.before.text}</div><div style={{display:"flex",gap:8,alignItems:"flex-end",height:100}}>{item.before.bars.map((h,i)=><div key={i} style={{width:32,height:`${h}%`,background:"rgba(255,255,255,0.15)",borderRadius:6}}/>)}</div><div style={{fontSize:12,color:"rgba(255,255,255,0.4)",fontWeight:600}}>BEFORE</div></div></div><div onMouseDown={()=>{dragging.current=true;}} onTouchStart={()=>{dragging.current=true;}} style={{position:"absolute",top:0,bottom:0,left:`${pos}%`,transform:"translateX(-50%)",width:4,background:"#fff",cursor:"ew-resize",zIndex:10,boxShadow:"0 0 20px rgba(0,0,0,0.4)"}}><div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:44,height:44,borderRadius:"50%",background:"#fff",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 4px 20px rgba(0,0,0,0.3)"}}><div style={{display:"flex",gap:4}}><div style={{width:2,height:16,background:"#333",borderRadius:2}}/><div style={{width:2,height:16,background:"#333",borderRadius:2}}/></div></div></div><div style={{position:"absolute",top:16,left:20,fontSize:11,fontWeight:700,letterSpacing:"2px",color:"rgba(255,255,255,0.4)",textTransform:"uppercase",zIndex:5}}>Before</div><div style={{position:"absolute",top:16,right:20,fontSize:11,fontWeight:700,letterSpacing:"2px",color:"rgba(255,255,255,0.7)",textTransform:"uppercase",zIndex:5}}>After</div></div><p style={{textAlign:"center",marginTop:20,fontSize:13,color:c?"rgba(255,255,255,0.4)":"rgba(18,9,25,0.4)",fontStyle:"italic"}}>← Drag the slider to compare →</p></div>; };
 
 // ─── PORTFOLIO SHOWCASE ───────────────────────────────────────────────────────
-const PortfolioShowcase = ({items,darkMode}) => { const [filter, setFilter] = useState("All"); const cats = ["All", ...new Set(items.map(i=>i.category))]; const filtered = filter==="All"?items:items.filter(i=>i.category===filter); const c = darkMode; return <div><div style={{display:"flex",gap:8,marginBottom:40,flexWrap:"wrap"}}>{cats.map(cat=><button key={cat} onClick={()=>setFilter(cat)} style={{padding:"8px 20px",borderRadius:100,fontWeight:600,fontSize:13,cursor:"pointer",border:"none",background:filter===cat?"linear-gradient(135deg,#EC4899,#8B5CF6)":c?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.05)",color:filter===cat?"#fff":c?"rgba(255,255,255,0.6)":"rgba(10,15,44,0.6)",transition:"all 0.3s",fontFamily:"inherit"}}>{cat}</button>)}</div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(340px,1fr))",gap:20}}>{filtered.map(item=><GlassCard key={item.title} darkMode={c} style={{padding:0,overflow:"hidden"}}><div style={{height:200,background:`linear-gradient(135deg,${item.color}25,${item.color}50)`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:64,position:"relative"}}>{item.emoji}<div style={{position:"absolute",top:14,right:14,background:item.color,borderRadius:100,padding:"4px 14px"}}><span style={{fontSize:11,fontWeight:700,color:"#fff"}}>{item.category}</span></div></div><div style={{padding:24}}><h3 style={{fontWeight:800,fontSize:17,fontFamily:"'Syne', sans-serif",color:c?"#fff":"#0A0F2C",marginBottom:8,letterSpacing:"-0.5px"}}>{item.title}</h3><p style={{fontSize:13,color:c?"rgba(255,255,255,0.5)":"rgba(10,15,44,0.55)",lineHeight:1.7}}>{item.desc}</p></div></GlassCard>)}</div></div>; };
+const PortfolioShowcase = ({items,darkMode}) => { const [filter, setFilter] = useState("All"); const cats = ["All", ...new Set(items.map(i=>i.category))]; const filtered = filter==="All"?items:items.filter(i=>i.category===filter); const c = darkMode; return <div><div style={{display:"flex",gap:8,marginBottom:40,flexWrap:"wrap"}}>{cats.map(cat=><button key={cat} onClick={()=>setFilter(cat)} style={{padding:"8px 20px",borderRadius:100,fontWeight:600,fontSize:13,cursor:"pointer",border:"none",background:filter===cat?"linear-gradient(135deg,#EC4899,#8B5CF6)":c?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.05)",color:filter===cat?"#fff":c?"rgba(255,255,255,0.6)":"rgba(18,9,25,0.6)",transition:"all 0.3s",fontFamily:"inherit"}}>{cat}</button>)}</div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(340px,1fr))",gap:20}}>{filtered.map(item=><GlassCard key={item.title} darkMode={c} style={{padding:0,overflow:"hidden"}}><div style={{height:200,background:`linear-gradient(135deg,${item.color}25,${item.color}50)`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:64,position:"relative"}}>{item.emoji}<div style={{position:"absolute",top:14,right:14,background:item.color,borderRadius:100,padding:"4px 14px"}}><span style={{fontSize:11,fontWeight:700,color: "#D1D5DB"}}>{item.category}</span></div></div><div style={{padding:24}}><h3 style={{fontWeight:800,fontSize:17,fontFamily:"'Outfit', sans-serif",color: c ? "#D1D5DB":"#120919",marginBottom:8,letterSpacing:"-0.5px"}}>{item.title}</h3><p style={{fontSize:13,color:c?"rgba(255,255,255,0.5)":"rgba(18,9,25,0.55)",lineHeight:1.7}}>{item.desc}</p></div></GlassCard>)}</div></div>; };
 
 // ─── FULL SERVICE PAGE ────────────────────────────────────────────────────────
 const ServicePage = ({ serviceKey, darkMode, setPage }) => {
@@ -229,39 +251,39 @@ const ServicePage = ({ serviceKey, darkMode, setPage }) => {
   return (
     <div style={{ paddingTop: 80 }}>
       {/* HERO */}
-      <section style={{ padding: "80px 40px 80px", background: c ? "#070B1F" : "#EEF2FF", position: "relative", overflow: "hidden", minHeight: 460 }}>
+      <section style={{ padding: "80px 40px 80px", background: c ? "#1A0C27" : "#EEF2FF", position: "relative", overflow: "hidden", minHeight: 460 }}>
         {HeroBg && <HeroBg />}
         <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${c?"rgba(37,99,235,0.03)":"rgba(37,99,235,0.02)"} 1px,transparent 1px),linear-gradient(90deg,${c?"rgba(37,99,235,0.03)":"rgba(37,99,235,0.02)"} 1px,transparent 1px)`, backgroundSize: "60px 60px", pointerEvents: "none" }} />
         <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 2 }}>
-          <button onClick={() => setPage("services")} data-hover style={{ background: "none", border: "none", cursor: "pointer", color: c ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", display: "flex", alignItems: "center", gap: 6, fontSize: 14, marginBottom: 32, fontFamily: "inherit" }}><Icon name="arrow_left" size={16} /> All Services</button>
+          <button onClick={() => setPage("services")} data-hover style={{ background: "none", border: "none", cursor: "pointer", color: c ? "rgba(255,255,255,0.55)" : "rgba(18,9,25,0.55)", display: "flex", alignItems: "center", gap: 6, fontSize: 14, marginBottom: 32, fontFamily: "inherit" }}><Icon name="arrow_left" size={16} /> All Services</button>
           <div style={{ width: 64, height: 64, borderRadius: 18, background: `${data.color}18`, border: `1px solid ${data.color}35`, display: "flex", alignItems: "center", justifyContent: "center", color: data.color, marginBottom: 24 }}><Icon name={data.icon} size={30} /></div>
-          <h1 style={{ fontSize: "clamp(36px,5vw,68px)", fontWeight: 900, fontFamily: "'Syne', sans-serif", color: c ? "#fff" : "#0A0F2C", letterSpacing: "-2px", lineHeight: 1.05, marginBottom: 16, whiteSpace: "pre-line", maxWidth: 600 }}>{data.headline}</h1>
+          <h1 style={{ fontSize: "clamp(36px,5vw,68px)", fontWeight: 900, fontFamily: "'Outfit', sans-serif", color: c ? "#D1D5DB" : "#120919", letterSpacing: "-2px", lineHeight: 1.05, marginBottom: 16, whiteSpace: "pre-line", maxWidth: 600 }}>{data.headline}</h1>
           <p style={{ fontSize: 17, color: data.color, fontWeight: 600, marginBottom: 24 }}>{data.tagline}</p>
-          <p style={{ fontSize: 16, color: c ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", maxWidth: 560, lineHeight: 1.8, marginBottom: 32 }}>{data.description}</p>
-          <button onClick={() => setPage("contact")} data-hover style={{ background: `linear-gradient(135deg,${data.color},${data.color}cc)`, border: "none", cursor: "pointer", padding: "14px 28px", borderRadius: 10, color: "#fff", fontWeight: 700, fontSize: 15, display: "flex", alignItems: "center", gap: 8, boxShadow: `0 8px 32px ${data.color}40` }}>Start a Project <Icon name="arrow_right" size={18} /></button>
+          <p style={{ fontSize: 16, color: c ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)", maxWidth: 560, lineHeight: 1.8, marginBottom: 32 }}>{data.description}</p>
+          <button onClick={() => setPage("contact")} data-hover style={{ background: `linear-gradient(135deg,${data.color},${data.color}cc)`, border: "none", cursor: "pointer", padding: "14px 28px", borderRadius: 10, color: "#D1D5DB", fontWeight: 700, fontSize: 15, display: "flex", alignItems: "center", gap: 8, boxShadow: `0 8px 32px ${data.color}40` }}>Start a Project <Icon name="arrow_right" size={18} /></button>
         </div>
       </section>
       {/* SUB-SERVICES */}
-      <Section darkMode={c}><SectionTag label={`${data.title} Services`} darkMode={c} /><SectionTitle darkMode={c}>What We <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Offer</span></SectionTitle><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))", gap: 20, marginTop: 40 }}>{data.subServices.map(sub => <GlassCard key={sub.title} darkMode={c} style={{ padding: 28 }}><div style={{ width: 48, height: 48, borderRadius: 14, background: `${sub.color}18`, border: `1px solid ${sub.color}30`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, color: sub.color }}><Icon name={sub.icon} size={22} /></div><h3 style={{ fontWeight: 800, fontSize: 16, fontFamily: "'Syne', sans-serif", color: c ? "#fff" : "#0A0F2C", marginBottom: 8 }}>{sub.title}</h3><p style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.55)", lineHeight: 1.7 }}>{sub.desc}</p></GlassCard>)}</div></Section>
+      <Section darkMode={c}><SectionTag label={`${data.title} Services`} darkMode={c} /><SectionTitle darkMode={c}>What We <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Offer</span></SectionTitle><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))", gap: 20, marginTop: 40 }}>{data.subServices.map(sub => <GlassCard key={sub.title} darkMode={c} style={{ padding: 28 }}><div style={{ width: 48, height: 48, borderRadius: 14, background: `${sub.color}18`, border: `1px solid ${sub.color}30`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, color: sub.color }}><Icon name={sub.icon} size={22} /></div><h3 style={{ fontWeight: 800, fontSize: 16, fontFamily: "'Outfit', sans-serif", color: c ? "#D1D5DB" : "#120919", marginBottom: 8 }}>{sub.title}</h3><p style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.5)" : "rgba(18,9,25,0.55)", lineHeight: 1.7 }}>{sub.desc}</p></GlassCard>)}</div></Section>
       {/* PORTFOLIO (Design) */}
-      {data.portfolio && <Section darkMode={c} style={{ background: c ? "#070B1F" : "#EEF2FF" }}><SectionTag label="Portfolio" darkMode={c} /><SectionTitle darkMode={c}>Our Design <span style={{ background: "linear-gradient(135deg,#EC4899,#8B5CF6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Showcase</span></SectionTitle><p style={{ color: c ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", fontSize: 16, maxWidth: 480, marginBottom: 40, lineHeight: 1.8 }}>A curated selection of our finest design work.</p><PortfolioShowcase items={data.portfolio} darkMode={c} /></Section>}
+      {data.portfolio && <Section darkMode={c} style={{ background: c ? "#1A0C27" : "#EEF2FF" }}><SectionTag label="Portfolio" darkMode={c} /><SectionTitle darkMode={c}>Our Design <span style={{ background: "linear-gradient(135deg,#EC4899,#8B5CF6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Showcase</span></SectionTitle><p style={{ color: c ? "rgba(255,255,255,0.55)" : "rgba(18,9,25,0.55)", fontSize: 16, maxWidth: 480, marginBottom: 40, lineHeight: 1.8 }}>A curated selection of our finest design work.</p><PortfolioShowcase items={data.portfolio} darkMode={c} /></Section>}
       {/* BEFORE/AFTER (Video) */}
-      {data.beforeAfter && <Section darkMode={c} style={{ background: c ? "#070B1F" : "#EEF2FF" }}><SectionTag label="Before & After" darkMode={c} /><SectionTitle darkMode={c}>See the <span style={{ background: "linear-gradient(135deg,#F59E0B,#EC4899)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Transformation</span></SectionTitle><p style={{ color: c ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", fontSize: 16, maxWidth: 480, marginBottom: 40, lineHeight: 1.8 }}>Drag the slider to compare raw footage with our professional editing.</p><BeforeAfterSlider items={data.beforeAfter} darkMode={c} /></Section>}
+      {data.beforeAfter && <Section darkMode={c} style={{ background: c ? "#1A0C27" : "#EEF2FF" }}><SectionTag label="Before & After" darkMode={c} /><SectionTitle darkMode={c}>See the <span style={{ background: "linear-gradient(135deg,#F59E0B,#EC4899)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Transformation</span></SectionTitle><p style={{ color: c ? "rgba(255,255,255,0.55)" : "rgba(18,9,25,0.55)", fontSize: 16, maxWidth: 480, marginBottom: 40, lineHeight: 1.8 }}>Drag the slider to compare raw footage with our professional editing.</p><BeforeAfterSlider items={data.beforeAfter} darkMode={c} /></Section>}
       {/* SEO PILLARS */}
-      {data.pillars && <Section darkMode={c} style={{ background: c ? "#070B1F" : "#EEF2FF" }}><SectionTag label="Three Pillars" darkMode={c} /><SectionTitle darkMode={c}>The Foundation of <span style={{ background: "linear-gradient(135deg,#EF4444,#F59E0B)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>SEO Success</span></SectionTitle><div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24, marginTop: 40 }} className="stats-grid">{data.pillars.map(p => <GlassCard key={p.name} darkMode={c} hover={false} style={{ padding: 28 }}><div style={{ width: 52, height: 52, borderRadius: 14, background: `${p.color}18`, border: `1px solid ${p.color}30`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20, color: p.color }}><Icon name={p.icon} size={24} /></div><h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Syne', sans-serif", color: c ? "#fff" : "#0A0F2C", marginBottom: 10 }}>{p.name}</h3><p style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.5)", lineHeight: 1.7, marginBottom: 20 }}>{p.desc}</p><div style={{ display: "flex", flexDirection: "column", gap: 8 }}>{p.items.map(item => <div key={item} style={{ display: "flex", alignItems: "center", gap: 8 }}><Icon name="check" size={12} style={{ color: p.color }} /><span style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.65)" : "rgba(10,15,44,0.65)" }}>{item}</span></div>)}</div></GlassCard>)}</div></Section>}
+      {data.pillars && <Section darkMode={c} style={{ background: c ? "#1A0C27" : "#EEF2FF" }}><SectionTag label="Three Pillars" darkMode={c} /><SectionTitle darkMode={c}>The Foundation of <span style={{ background: "linear-gradient(135deg,#EF4444,#F59E0B)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>SEO Success</span></SectionTitle><div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24, marginTop: 40 }} className="stats-grid">{data.pillars.map(p => <GlassCard key={p.name} darkMode={c} hover={false} style={{ padding: 28 }}><div style={{ width: 52, height: 52, borderRadius: 14, background: `${p.color}18`, border: `1px solid ${p.color}30`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20, color: p.color }}><Icon name={p.icon} size={24} /></div><h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Outfit', sans-serif", color: c ? "#D1D5DB" : "#120919", marginBottom: 10 }}>{p.name}</h3><p style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.5)" : "rgba(18,9,25,0.5)", lineHeight: 1.7, marginBottom: 20 }}>{p.desc}</p><div style={{ display: "flex", flexDirection: "column", gap: 8 }}>{p.items.map(item => <div key={item} style={{ display: "flex", alignItems: "center", gap: 8 }}><Icon name="check" size={12} style={{ color: p.color }} /><span style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.65)" : "rgba(18,9,25,0.65)" }}>{item}</span></div>)}</div></GlassCard>)}</div></Section>}
       {/* PROCESS */}
       <Section darkMode={c}><SectionTag label="Our Process" darkMode={c} /><SectionTitle darkMode={c}>How We <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Deliver</span></SectionTitle><div style={{ marginTop: 48 }}><ProcessStepper steps={data.process} color={data.color} darkMode={c} /></div></Section>
       {/* TECH STACK */}
-      <Section darkMode={c} style={{ background: c ? "#070B1F" : "#EEF2FF" }}><SectionTag label="Tools & Tech" darkMode={c} /><SectionTitle darkMode={c}>Tools We <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Master</span></SectionTitle><div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 40 }}>{data.techStack.map(t => <GlassCard key={t.name} darkMode={c} style={{ padding: "14px 24px", display: "flex", alignItems: "center", gap: 10 }}><div style={{ width: 10, height: 10, borderRadius: "50%", background: t.color, boxShadow: `0 0 12px ${t.color}60` }} /><span style={{ fontWeight: 600, fontSize: 14, color: c ? "#fff" : "#0A0F2C" }}>{t.name}</span></GlassCard>)}</div></Section>
+      <Section darkMode={c} style={{ background: c ? "#1A0C27" : "#EEF2FF" }}><SectionTag label="Tools & Tech" darkMode={c} /><SectionTitle darkMode={c}>Tools We <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Master</span></SectionTitle><div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 40 }}>{data.techStack.map(t => <GlassCard key={t.name} darkMode={c} style={{ padding: "14px 24px", display: "flex", alignItems: "center", gap: 10 }}><div style={{ width: 10, height: 10, borderRadius: "50%", background: t.color, boxShadow: `0 0 12px ${t.color}60` }} /><span style={{ fontWeight: 600, fontSize: 14, color: c ? "#D1D5DB" : "#120919" }}>{t.name}</span></GlassCard>)}</div></Section>
       {/* WHY US */}
-      <Section darkMode={c}><SectionTag label="Why Stack Systems" darkMode={c} /><SectionTitle darkMode={c}>Why Choose Us for <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{data.title}</span></SectionTitle><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))", gap: 20, marginTop: 40 }}>{data.whyUs.map(item => <GlassCard key={item.title} darkMode={c} style={{ padding: 28 }}><div style={{ width: 48, height: 48, borderRadius: 14, background: `${data.color}15`, border: `1px solid ${data.color}25`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, color: data.color }}><Icon name={item.icon} size={22} /></div><h4 style={{ fontWeight: 800, fontSize: 15, fontFamily: "'Syne', sans-serif", color: c ? "#fff" : "#0A0F2C", marginBottom: 8 }}>{item.title}</h4><p style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.5)", lineHeight: 1.7 }}>{item.desc}</p></GlassCard>)}</div></Section>
+      <Section darkMode={c}><SectionTag label="Why Stack Systems" darkMode={c} /><SectionTitle darkMode={c}>Why Choose Us for <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{data.title}</span></SectionTitle><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))", gap: 20, marginTop: 40 }}>{data.whyUs.map(item => <GlassCard key={item.title} darkMode={c} style={{ padding: 28 }}><div style={{ width: 48, height: 48, borderRadius: 14, background: `${data.color}15`, border: `1px solid ${data.color}25`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, color: data.color }}><Icon name={item.icon} size={22} /></div><h4 style={{ fontWeight: 800, fontSize: 15, fontFamily: "'Outfit', sans-serif", color: c ? "#D1D5DB" : "#120919", marginBottom: 8 }}>{item.title}</h4><p style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.5)" : "rgba(18,9,25,0.5)", lineHeight: 1.7 }}>{item.desc}</p></GlassCard>)}</div></Section>
 
       {/* FAQ */}
       <Section darkMode={c}><SectionTag label="FAQ" darkMode={c} /><SectionTitle darkMode={c}>Frequently Asked <span style={{ background: `linear-gradient(135deg,${data.color},${data.color}aa)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Questions</span></SectionTitle><div style={{ marginTop: 40 }}><FAQAccordion faqs={data.faqs} color={data.color} darkMode={c} /></div></Section>
       {/* RELATED */}
-      {related.length > 0 && <Section darkMode={c} style={{ background: c ? "#070B1F" : "#EEF2FF" }}><SectionTag label="Related Services" darkMode={c} /><SectionTitle darkMode={c}>You Might Also <span style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Need</span></SectionTitle><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))", gap: 20, marginTop: 40 }}>{related.map(s => <GlassCard key={s.id} darkMode={c} onClick={() => setPage(`service-${s.id}`)} style={{ padding: 28 }}><div style={{ width: 48, height: 48, borderRadius: 14, background: `${s.color}18`, border: `1px solid ${s.color}30`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, color: s.color }}><Icon name={s.icon} size={22} /></div><h3 style={{ fontWeight: 800, fontSize: 16, fontFamily: "'Syne', sans-serif", color: c ? "#fff" : "#0A0F2C", marginBottom: 8 }}>{s.label}</h3><p style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.55)", lineHeight: 1.7, marginBottom: 16 }}>{s.desc}</p><div style={{ display: "flex", alignItems: "center", gap: 6, color: s.color, fontWeight: 600, fontSize: 13 }}>Explore <Icon name="arrow_right" size={14} /></div></GlassCard>)}</div></Section>}
+      {related.length > 0 && <Section darkMode={c} style={{ background: c ? "#1A0C27" : "#EEF2FF" }}><SectionTag label="Related Services" darkMode={c} /><SectionTitle darkMode={c}>You Might Also <span style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Need</span></SectionTitle><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))", gap: 20, marginTop: 40 }}>{related.map(s => <GlassCard key={s.id} darkMode={c} onClick={() => setPage(`service-${s.id}`)} style={{ padding: 28 }}><div style={{ width: 48, height: 48, borderRadius: 14, background: `${s.color}18`, border: `1px solid ${s.color}30`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, color: s.color }}><Icon name={s.icon} size={22} /></div><h3 style={{ fontWeight: 800, fontSize: 16, fontFamily: "'Outfit', sans-serif", color: c ? "#D1D5DB" : "#120919", marginBottom: 8 }}>{s.label}</h3><p style={{ fontSize: 13, color: c ? "rgba(255,255,255,0.5)" : "rgba(18,9,25,0.55)", lineHeight: 1.7, marginBottom: 16 }}>{s.desc}</p><div style={{ display: "flex", alignItems: "center", gap: 6, color: s.color, fontWeight: 600, fontSize: 13 }}>Explore <Icon name="arrow_right" size={14} /></div></GlassCard>)}</div></Section>}
       {/* CTA */}
-      <section style={{ padding: "80px 40px", background: `linear-gradient(135deg,${data.color},${data.color}cc)`, position: "relative", overflow: "hidden" }}><div style={{ position: "absolute", top: -100, right: -100, width: 400, height: 400, borderRadius: "50%", background: "rgba(255,255,255,0.05)" }} /><div style={{ maxWidth: 700, margin: "0 auto", textAlign: "center", position: "relative", zIndex: 1 }}><h2 style={{ fontSize: "clamp(28px,4vw,48px)", fontWeight: 900, fontFamily: "'Syne', sans-serif", color: "#fff", letterSpacing: "-1.5px", marginBottom: 16 }}>Ready to Start Your {data.title} Project?</h2><p style={{ color: "rgba(255,255,255,0.8)", fontSize: 16, marginBottom: 32, lineHeight: 1.7 }}>Get a free consultation and custom quote.</p><div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}><button onClick={() => setPage("contact")} data-hover style={{ background: "#fff", border: "none", cursor: "pointer", padding: "16px 32px", borderRadius: 12, color: data.color, fontWeight: 800, fontSize: 15, boxShadow: "0 8px 32px rgba(0,0,0,0.2)" }}>Get a Free Quote</button><button data-hover style={{ background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.3)", cursor: "pointer", padding: "16px 32px", borderRadius: 12, color: "#fff", fontWeight: 700, fontSize: 15, display: "flex", alignItems: "center", gap: 8 }}><Icon name="phone" size={16} /> Chat on WhatsApp</button></div></div></section>
+      <section style={{ padding: "80px 40px", background: `linear-gradient(135deg,${data.color},${data.color}cc)`, position: "relative", overflow: "hidden" }}><div style={{ position: "absolute", top: -100, right: -100, width: 400, height: 400, borderRadius: "50%", background: "rgba(255,255,255,0.05)" }} /><div style={{ maxWidth: 700, margin: "0 auto", textAlign: "center", position: "relative", zIndex: 1 }}><h2 style={{ fontSize: "clamp(28px,4vw,48px)", fontWeight: 900, fontFamily: "'Outfit', sans-serif", color: "#D1D5DB", letterSpacing: "-1.5px", marginBottom: 16 }}>Ready to Start Your {data.title} Project?</h2><p style={{ color: "rgba(255,255,255,0.8)", fontSize: 16, marginBottom: 32, lineHeight: 1.7 }}>Get a free consultation and custom quote.</p><div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}><button onClick={() => setPage("contact")} data-hover style={{ background: "#fff", border: "none", cursor: "pointer", padding: "16px 32px", borderRadius: 12, color: data.color, fontWeight: 800, fontSize: 15, boxShadow: "0 8px 32px rgba(0,0,0,0.2)" }}>Get a Free Quote</button><button data-hover style={{ background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.3)", cursor: "pointer", padding: "16px 32px", borderRadius: 12, color: "#D1D5DB", fontWeight: 700, fontSize: 15, display: "flex", alignItems: "center", gap: 8 }}><Icon name="phone" size={16} /> Chat on WhatsApp</button></div></div></section>
     </div>
   );
 };
@@ -322,7 +344,7 @@ const Loader = ({ onDone }) => {
   }, [onDone]);
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "#0A0F2C", zIndex: 99999, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 32, transition: "opacity 0.6s ease", opacity: fadeOut ? 0 : 1, pointerEvents: fadeOut ? "none" : "all" }}>
+    <div style={{ position: "fixed", inset: 0, background: "#120919", zIndex: 99999, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 32, transition: "opacity 0.6s ease", opacity: fadeOut ? 0 : 1, pointerEvents: fadeOut ? "none" : "all" }}>
       {/* Grid BG */}
       <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(37,99,235,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,0.08) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
       {/* Logo */}
@@ -368,7 +390,7 @@ const Navbar = ({ page, setPage, darkMode, setDarkMode }) => {
   }, []);
 
   const bg = darkMode
-    ? scrolled ? "rgba(10,15,44,0.92)" : "transparent"
+    ? scrolled ? "rgba(18,9,25,0.92)" : "transparent"
     : scrolled ? "rgba(255,255,255,0.92)" : "transparent";
 
   return (
@@ -376,34 +398,34 @@ const Navbar = ({ page, setPage, darkMode, setDarkMode }) => {
       {/* Logo */}
       <button onClick={() => setPage("home")} data-hover style={{ background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: 10 }}>
         <div style={{ width: 36, height: 36, background: "linear-gradient(135deg,#2563EB,#06B6D4)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Icon name="layers" size={18} className="" style={{ color: "#fff" }} />
+          <Icon name="layers" size={18} className="" style={{ color: "#D1D5DB" }} />
         </div>
-        <span style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Syne', sans-serif", color: darkMode ? "#fff" : "#0A0F2C", letterSpacing: "-0.5px" }}>Stack Systems</span>
+        <span style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Outfit', sans-serif", color: darkMode ? "#D1D5DB" : "#120919", letterSpacing: "-0.5px" }}>Stack Systems</span>
       </button>
       {/* Desktop links */}
       <div style={{ display: "flex", gap: 4, alignItems: "center" }} className="desktop-nav">
         {NAV_LINKS.map(l => (
-          <button key={l.id} onClick={() => setPage(l.id)} data-hover style={{ background: "none", border: "none", cursor: "pointer", padding: "8px 14px", borderRadius: 8, fontWeight: 500, fontSize: 14, color: page === l.id ? "#2563EB" : darkMode ? "rgba(255,255,255,0.75)" : "rgba(10,15,44,0.7)", transition: "all 0.2s", position: "relative" }}>
+          <button key={l.id} onClick={() => setPage(l.id)} data-hover style={{ background: "none", border: "none", cursor: "pointer", padding: "8px 14px", borderRadius: 8, fontWeight: 500, fontSize: 14, color: page === l.id ? "#2563EB" : darkMode ? "rgba(255,255,255,0.75)" : "rgba(18,9,25,0.7)", transition: "all 0.2s", position: "relative" }}>
             {l.label}
             {page === l.id && <div style={{ position: "absolute", bottom: 4, left: "50%", transform: "translateX(-50%)", width: 4, height: 4, borderRadius: "50%", background: "#2563EB" }} />}
           </button>
         ))}
-        <button onClick={() => setDarkMode(!darkMode)} data-hover style={{ background: darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)", border: "none", cursor: "pointer", padding: "8px", borderRadius: 8, color: darkMode ? "#fff" : "#0A0F2C", display: "flex", alignItems: "center", marginLeft: 8 }}>
+        <button onClick={() => setDarkMode(!darkMode)} data-hover style={{ background: darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)", border: "none", cursor: "pointer", padding: "8px", borderRadius: 8, color: darkMode ? "#D1D5DB" : "#120919", display: "flex", alignItems: "center", marginLeft: 8 }}>
           <Icon name={darkMode ? "sun" : "moon"} size={16} />
         </button>
-        <button onClick={() => setPage("contact")} data-hover style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "9px 20px", borderRadius: 8, color: "#fff", fontWeight: 600, fontSize: 13, marginLeft: 8, letterSpacing: "0.3px" }}>
+        <button onClick={() => setPage("contact")} data-hover style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "9px 20px", borderRadius: 8, color: "#D1D5DB", fontWeight: 600, fontSize: 13, marginLeft: 8, letterSpacing: "0.3px" }}>
           Get Started
         </button>
       </div>
       {/* Mobile */}
-      <button onClick={() => setMobileOpen(!mobileOpen)} style={{ background: "none", border: "none", cursor: "pointer", color: darkMode ? "#fff" : "#0A0F2C", display: "none" }} className="mobile-menu-btn">
+      <button onClick={() => setMobileOpen(!mobileOpen)} style={{ background: "none", border: "none", cursor: "pointer", color: darkMode ? "#D1D5DB" : "#120919", display: "none" }} className="mobile-menu-btn">
         <Icon name={mobileOpen ? "x" : "menu"} size={22} />
       </button>
       {mobileOpen && (
-        <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: darkMode ? "#0A0F2C" : "#fff", zIndex: 999, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8 }}>
-          <button onClick={() => setMobileOpen(false)} style={{ position: "absolute", top: 20, right: 24, background: "none", border: "none", cursor: "pointer", color: darkMode ? "#fff" : "#0A0F2C" }}><Icon name="x" size={24} /></button>
+        <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: darkMode ? "#120919" : "#fff", zIndex: 999, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8 }}>
+          <button onClick={() => setMobileOpen(false)} style={{ position: "absolute", top: 20, right: 24, background: "none", border: "none", cursor: "pointer", color: darkMode ? "#D1D5DB" : "#120919" }}><Icon name="x" size={24} /></button>
           {NAV_LINKS.map(l => (
-            <button key={l.id} onClick={() => { setPage(l.id); setMobileOpen(false); }} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 28, fontWeight: 700, fontFamily: "'Syne', sans-serif", color: page === l.id ? "#2563EB" : darkMode ? "#fff" : "#0A0F2C", padding: "12px 24px" }}>
+            <button key={l.id} onClick={() => { setPage(l.id); setMobileOpen(false); }} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 28, fontWeight: 700, fontFamily: "'Outfit', sans-serif", color: page === l.id ? "#2563EB" : darkMode ? "#fff" : "#120919", padding: "12px 24px" }}>
               {l.label}
             </button>
           ))}
@@ -431,7 +453,7 @@ const HeroSection = ({ darkMode, setPage }) => {
 
   const c = darkMode;
   return (
-    <section ref={heroRef} style={{ minHeight: "100vh", background: c ? "#0A0F2C" : "#F8FAFF", position: "relative", display: "flex", alignItems: "center", overflow: "hidden", padding: "120px 40px 80px" }}>
+    <section ref={heroRef} style={{ minHeight: "100vh", background: c ? "#120919" : "#F8FAFF", position: "relative", display: "flex", alignItems: "center", overflow: "hidden", padding: "120px 40px 80px" }}>
       {/* Animated grid */}
       <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${c ? "rgba(37,99,235,0.07)" : "rgba(37,99,235,0.05)"} 1px,transparent 1px),linear-gradient(90deg,${c ? "rgba(37,99,235,0.07)" : "rgba(37,99,235,0.05)"} 1px,transparent 1px)`, backgroundSize: "60px 60px" }} />
       {/* Orbs */}
@@ -446,14 +468,14 @@ const HeroSection = ({ darkMode, setPage }) => {
             <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase", color: "#2563EB" }}>United Kingdom's Premium Digital Agency</span>
           </div>
           <TypewriterHeadline darkMode={c} />
-          <p style={{ fontSize: 18, color: c ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", lineHeight: 1.8, maxWidth: 480, marginBottom: 40 }}>
+          <p style={{ fontSize: 18, color: c ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)", lineHeight: 1.8, maxWidth: 480, marginBottom: 40 }}>
             Stack Systems delivers cutting-edge digital solutions — from apps and websites to marketing campaigns that scale your business globally.
           </p>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-            <button onClick={() => setPage("services")} data-hover style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "14px 28px", borderRadius: 10, color: "#fff", fontWeight: 700, fontSize: 15, display: "flex", alignItems: "center", gap: 8, boxShadow: "0 8px 32px rgba(37,99,235,0.4)" }}>
+            <button onClick={() => setPage("services")} data-hover style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "14px 28px", borderRadius: 10, color: "#D1D5DB", fontWeight: 700, fontSize: 15, display: "flex", alignItems: "center", gap: 8, boxShadow: "0 8px 32px rgba(37,99,235,0.4)" }}>
               Explore Services <Icon name="arrow_right" size={18} />
             </button>
-            <button onClick={() => setPage("portfolio")} data-hover style={{ background: c ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.05)", border: `1px solid ${c ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"}`, cursor: "pointer", padding: "14px 28px", borderRadius: 10, color: c ? "#fff" : "#0A0F2C", fontWeight: 600, fontSize: 15 }}>
+            <button onClick={() => setPage("portfolio")} data-hover style={{ background: c ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.05)", border: `1px solid ${c ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"}`, cursor: "pointer", padding: "14px 28px", borderRadius: 10, color: c ? "#D1D5DB" : "#120919", fontWeight: 600, fontSize: 15 }}>
               View Our Work
             </button>
           </div>
@@ -467,21 +489,21 @@ const HeroSection = ({ darkMode, setPage }) => {
           {/* Central card */}
           <div style={{ position: "absolute", top: "50%", left: "50%", transform: `translate(-50%,-50%) rotate(-6deg) translate(${mousePos.x * 15}px, ${mousePos.y * 15}px)`, width: 260, background: c ? "rgba(255,255,255,0.04)" : "rgba(255,255,255,0.9)", backdropFilter: "blur(20px)", border: `1px solid ${c ? "rgba(255,255,255,0.08)" : "rgba(37,99,235,0.15)"}`, borderRadius: 20, padding: 24, boxShadow: c ? "0 40px 80px rgba(0,0,0,0.5)" : "0 40px 80px rgba(37,99,235,0.15)", transition: "transform 0.3s ease" }}>
             <div style={{ fontSize: 32, marginBottom: 12 }}>📱</div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: c ? "#fff" : "#0A0F2C", marginBottom: 4 }}>Mobile App</div>
-            <div style={{ fontSize: 12, color: c ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.5)" }}>React Native · Flutter</div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: c ? "#D1D5DB" : "#120919", marginBottom: 4 }}>Mobile App</div>
+            <div style={{ fontSize: 12, color: c ? "rgba(255,255,255,0.5)" : "rgba(18,9,25,0.5)" }}>React Native · Flutter</div>
             <div style={{ marginTop: 16, height: 4, background: c ? "rgba(255,255,255,0.06)" : "#F0F4FF", borderRadius: 2 }}>
               <div style={{ height: "100%", width: "80%", background: "linear-gradient(90deg,#2563EB,#06B6D4)", borderRadius: 2 }} />
             </div>
           </div>
           <div style={{ position: "absolute", top: "30%", left: "55%", transform: `rotate(8deg) translate(${mousePos.x * -12}px, ${mousePos.y * 12}px)`, width: 200, background: c ? "rgba(37,99,235,0.12)" : "rgba(37,99,235,0.06)", backdropFilter: "blur(20px)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: 16, padding: 20, transition: "transform 0.3s ease" }}>
             <div style={{ fontSize: 24, marginBottom: 8 }}>🚀</div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: c ? "#fff" : "#0A0F2C", marginBottom: 2 }}>SEO Growth</div>
-            <div style={{ fontSize: 28, fontWeight: 900, color: "#2563EB", fontFamily: "'Syne', sans-serif" }}>+320%</div>
-            <div style={{ fontSize: 11, color: c ? "rgba(255,255,255,0.4)" : "rgba(10,15,44,0.4)" }}>Organic traffic boost</div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: c ? "#D1D5DB" : "#120919", marginBottom: 2 }}>SEO Growth</div>
+            <div style={{ fontSize: 28, fontWeight: 900, color: "#2563EB", fontFamily: "'Outfit', sans-serif" }}>+320%</div>
+            <div style={{ fontSize: 11, color: c ? "rgba(255,255,255,0.4)" : "rgba(18,9,25,0.4)" }}>Organic traffic boost</div>
           </div>
           <div style={{ position: "absolute", bottom: "22%", left: "15%", transform: `rotate(-4deg) translate(${mousePos.x * 20}px, ${mousePos.y * -10}px)`, width: 180, background: c ? "rgba(6,182,212,0.1)" : "rgba(6,182,212,0.08)", backdropFilter: "blur(20px)", border: "1px solid rgba(6,182,212,0.2)", borderRadius: 14, padding: 18, transition: "transform 0.3s ease" }}>
             <div style={{ fontSize: 20, marginBottom: 6 }}>🎨</div>
-            <div style={{ fontSize: 12, fontWeight: 600, color: c ? "#fff" : "#0A0F2C", marginBottom: 8 }}>Brand Identity</div>
+            <div style={{ fontSize: 12, fontWeight: 600, color: c ? "#D1D5DB" : "#120919", marginBottom: 8 }}>Brand Identity</div>
             <div style={{ display: "flex", gap: 4 }}>
               {["#2563EB", "#06B6D4", "#EC4899", "#10B981"].map(col => <div key={col} style={{ width: 20, height: 20, borderRadius: "50%", background: col }} />)}
             </div>
@@ -495,7 +517,7 @@ const HeroSection = ({ darkMode, setPage }) => {
 
 // ─── SECTION WRAPPER ──────────────────────────────────────────────────────────
 const Section = ({ children, darkMode, style = {}, id }) => (
-  <section id={id} style={{ padding: "100px 40px", background: darkMode ? "#0A0F2C" : "#F8FAFF", ...style }}>
+  <section id={id} style={{ padding: "100px 40px", background: darkMode ? "#120919" : "#F8FAFF", ...style }}>
     <div style={{ maxWidth: 1200, margin: "0 auto" }}>{children}</div>
   </section>
 );
@@ -508,32 +530,77 @@ const SectionTag = ({ label, darkMode }) => (
 );
 
 const SectionTitle = ({ children, darkMode }) => (
-  <h2 style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 900, fontFamily: "'Syne', sans-serif", color: darkMode ? "#fff" : "#0A0F2C", letterSpacing: "-1.5px", lineHeight: 1.1, marginBottom: 20 }}>
+  <h2 style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 900, fontFamily: "'Outfit', sans-serif", color: darkMode ? "#D1D5DB" : "#120919", letterSpacing: "-1.5px", lineHeight: 1.1, marginBottom: 20 }}>
     {children}
   </h2>
 );
 
 const GlassCard = ({ children, darkMode, style = {}, onClick, hover = true }) => {
   const [hov, setHov] = useState(false);
+  const cardRef = useRef(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = useCallback((e) => {
+    if (!hover || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    setPos({ x, y });
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -8;
+    const rotateY = ((x - centerX) / centerX) * 8;
+    cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+  }, [hover]);
+
+  const handleMouseLeave = useCallback(() => {
+    setHov(false);
+    if (cardRef.current) {
+      cardRef.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    }
+  }, []);
+
   return (
     <div
+      ref={cardRef}
       onClick={onClick}
       onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       data-hover={hover ? "" : undefined}
       style={{
-        background: darkMode ? (hov ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.04)") : (hov ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.85)"),
+        position: 'relative',
+        background: darkMode ? (hov ? "rgba(255,255,255,0.04)" : "rgba(255,255,255,0.02)") : (hov ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.85)"),
         backdropFilter: "blur(20px)",
-        border: `1px solid ${darkMode ? (hov ? "rgba(37,99,235,0.3)" : "rgba(255,255,255,0.08)") : (hov ? "rgba(37,99,235,0.3)" : "rgba(0,0,0,0.06)")}`,
+        border: `1px solid ${darkMode ? (hov ? "rgba(37,99,235,0.5)" : "rgba(255,255,255,0.08)") : (hov ? "rgba(37,99,235,0.4)" : "rgba(0,0,0,0.06)")}`,
         borderRadius: 16,
-        transition: "all 0.3s ease",
-        transform: hov && hover ? "translateY(-4px)" : "none",
-        boxShadow: hov ? (darkMode ? "0 20px 60px rgba(0,0,0,0.4)" : "0 20px 60px rgba(37,99,235,0.12)") : "none",
+        transition: hov ? "background 0.3s ease, border 0.3s ease, box-shadow 0.3s ease" : "all 0.4s ease",
+        transformStyle: "preserve-3d",
+        boxShadow: hov ? (darkMode ? "0 20px 60px rgba(0,0,0,0.4), 0 0 20px rgba(37,99,235,0.2)" : "0 20px 60px rgba(37,99,235,0.12), 0 0 20px rgba(37,99,235,0.1)") : "none",
         cursor: onClick ? "pointer" : "default",
+        overflow: "hidden",
         ...style,
       }}
     >
-      {children}
+      {hover && hov && (
+        <div
+          style={{
+            position: 'absolute',
+            pointerEvents: 'none',
+            top: pos.y,
+            left: pos.x,
+            width: '300px',
+            height: '300px',
+            background: darkMode ? 'radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 60%)' : 'radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 60%)',
+            transform: 'translate(-50%, -50%)',
+            zIndex: 0,
+            transition: 'opacity 0.3s ease',
+          }}
+        />
+      )}
+      <div style={{ position: 'relative', zIndex: 1, height: '100%' }}>
+        {children}
+      </div>
     </div>
   );
 };
@@ -550,7 +617,7 @@ const ServicesSection = ({ darkMode, setPage, mini = false }) => {
       </SectionTitle>
     </ScrollReveal>
     <ScrollReveal delay={0.2}>
-      <p style={{ color: darkMode ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", fontSize: 17, maxWidth: 520, marginBottom: 60, lineHeight: 1.8 }}>
+      <p style={{ color: darkMode ? "rgba(255,255,255,0.55)" : "rgba(18,9,25,0.55)", fontSize: 17, maxWidth: 520, marginBottom: 60, lineHeight: 1.8 }}>
         From code to creative, from strategy to execution — Stack Systems is your end-to-end digital partner.
       </p>
     </ScrollReveal>
@@ -561,8 +628,8 @@ const ServicesSection = ({ darkMode, setPage, mini = false }) => {
             <div className="svc-icon-wrap" style={{ width: 52, height: 52, borderRadius: 14, background: `${s.color}18`, border: `1px solid ${s.color}30`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20, color: s.color, transition: "transform 0.4s ease, box-shadow 0.4s ease" }}>
               <Icon name={s.icon} size={24} />
             </div>
-            <h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Syne', sans-serif", color: darkMode ? "#fff" : "#0A0F2C", marginBottom: 10, letterSpacing: "-0.5px" }}>{s.label}</h3>
-            <p style={{ fontSize: 14, color: darkMode ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.55)", lineHeight: 1.7, marginBottom: 20 }}>{s.desc}</p>
+            <h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Outfit', sans-serif", color: darkMode ? "#D1D5DB" : "#120919", marginBottom: 10, letterSpacing: "-0.5px" }}>{s.label}</h3>
+            <p style={{ fontSize: 14, color: darkMode ? "rgba(255,255,255,0.5)" : "rgba(18,9,25,0.55)", lineHeight: 1.7, marginBottom: 20 }}>{s.desc}</p>
             <div className="svc-link" style={{ display: "flex", alignItems: "center", gap: 6, color: s.color, fontWeight: 600, fontSize: 13, transition: "gap 0.3s ease" }}>
               Learn more <Icon name="arrow_right" size={14} />
             </div>
@@ -578,7 +645,7 @@ const ServicesSection = ({ darkMode, setPage, mini = false }) => {
 const PortfolioSection = ({ darkMode, mini = false }) => {
   const [lightbox, setLightbox] = useState(null);
   return (
-    <Section darkMode={darkMode} style={mini ? { padding: "80px 40px", background: darkMode ? "#070B1F" : "#EEF2FF" } : { background: darkMode ? "#070B1F" : "#EEF2FF" }}>
+    <Section darkMode={darkMode} style={mini ? { padding: "80px 40px", background: darkMode ? "#1A0C27" : "#EEF2FF" } : { background: darkMode ? "#1A0C27" : "#EEF2FF" }}>
       <ScrollReveal><SectionTag label="Our Work" darkMode={darkMode} /></ScrollReveal>
       <ScrollReveal delay={0.1}>
         <SectionTitle darkMode={darkMode}>
@@ -587,7 +654,7 @@ const PortfolioSection = ({ darkMode, mini = false }) => {
         </SectionTitle>
       </ScrollReveal>
       <ScrollReveal delay={0.2}>
-        <p style={{ color: darkMode ? "rgba(255,255,255,0.55)" : "rgba(10,15,44,0.55)", fontSize: 17, maxWidth: 500, marginBottom: 60, lineHeight: 1.8 }}>
+        <p style={{ color: darkMode ? "rgba(255,255,255,0.55)" : "rgba(18,9,25,0.55)", fontSize: 17, maxWidth: 500, marginBottom: 60, lineHeight: 1.8 }}>
           A snapshot of our finest work across industries and disciplines.
         </p>
       </ScrollReveal>
@@ -598,13 +665,13 @@ const PortfolioSection = ({ darkMode, mini = false }) => {
               <div style={{ height: 200, background: `linear-gradient(135deg, ${p.color}22, ${p.color}44)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64, position: "relative" }}>
                 {p.img}
                 <div style={{ position: "absolute", top: 16, right: 16, background: p.color, borderRadius: 100, padding: "4px 12px" }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#fff", letterSpacing: "0.5px" }}>{p.tag}</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: "#D1D5DB", letterSpacing: "0.5px" }}>{p.tag}</span>
                 </div>
                 {/* Hover overlay */}
                 <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0)", display: "flex", alignItems: "center", justifyContent: "center", transition: "background 0.3s" }}
                   onMouseEnter={e => e.currentTarget.style.background = "rgba(0,0,0,0.35)"}
                   onMouseLeave={e => e.currentTarget.style.background = "rgba(0,0,0,0)"}>
-                  <div style={{ opacity: 0, transform: "scale(0.8)", transition: "all 0.25s", background: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)", borderRadius: 10, padding: "8px 18px", color: "#fff", fontWeight: 700, fontSize: 13, border: "1px solid rgba(255,255,255,0.2)" }}
+                  <div style={{ opacity: 0, transform: "scale(0.8)", transition: "all 0.25s", background: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)", borderRadius: 10, padding: "8px 18px", color: "#D1D5DB", fontWeight: 700, fontSize: 13, border: "1px solid rgba(255,255,255,0.2)" }}
                     onMouseEnter={e => { e.currentTarget.style.opacity = "1"; e.currentTarget.style.transform = "scale(1)"; e.currentTarget.parentElement.style.background = "rgba(0,0,0,0.35)"; }}
                     ref={el => { if (el) { const parent = el.parentElement; parent.onmouseenter = () => { el.style.opacity = "1"; el.style.transform = "scale(1)"; }; parent.onmouseleave = () => { el.style.opacity = "0"; el.style.transform = "scale(0.8)"; }; } }}>
                     View Project ↗
@@ -613,7 +680,7 @@ const PortfolioSection = ({ darkMode, mini = false }) => {
               </div>
               <div style={{ padding: 24 }}>
                 <div style={{ fontSize: 12, color: p.color, fontWeight: 600, letterSpacing: "0.5px", marginBottom: 8 }}>{p.cat}</div>
-                <h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Syne', sans-serif", color: darkMode ? "#fff" : "#0A0F2C", letterSpacing: "-0.5px", marginBottom: 16 }}>{p.title}</h3>
+                <h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Outfit', sans-serif", color: darkMode ? "#D1D5DB" : "#120919", letterSpacing: "-0.5px", marginBottom: 16 }}>{p.title}</h3>
                 <div className="portfolio-link" style={{ display: "flex", alignItems: "center", gap: 6, color: p.color, fontWeight: 600, fontSize: 13, transition: "gap 0.3s ease" }}>
                   View Case Study <Icon name="external_link" size={13} />
                 </div>
@@ -641,10 +708,10 @@ const AboutPage = ({ darkMode, setPage }) => (
             </SectionTitle>
           </ScrollReveal>
           <ScrollReveal delay={0.2}>
-            <p style={{ color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", fontSize: 16, lineHeight: 1.9, marginBottom: 24 }}>
+            <p style={{ color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)", fontSize: 16, lineHeight: 1.9, marginBottom: 24 }}>
               Stack Systems is a premium digital agency based in United Kingdom. We've spent years refining our craft — combining technical excellence with strategic thinking to deliver digital products that make a real difference.
             </p>
-            <p style={{ color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", fontSize: 16, lineHeight: 1.9, marginBottom: 40 }}>
+            <p style={{ color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)", fontSize: 16, lineHeight: 1.9, marginBottom: 40 }}>
               Our team of designers, developers, and marketers work in perfect sync to bring your vision to life — on time, on budget, and beyond expectations.
             </p>
             <AnimatedStats stats={STATS} darkMode={darkMode} layout="grid" />
@@ -664,8 +731,8 @@ const AboutPage = ({ darkMode, setPage }) => (
                   <Icon name={v.icon} size={20} />
                 </div>
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: 15, color: darkMode ? "#fff" : "#0A0F2C", marginBottom: 4, fontFamily: "'Syne', sans-serif" }}>{v.title}</div>
-                  <div style={{ fontSize: 13, color: darkMode ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.5)", lineHeight: 1.6 }}>{v.desc}</div>
+                  <div style={{ fontWeight: 700, fontSize: 15, color: darkMode ? "#D1D5DB" : "#120919", marginBottom: 4, fontFamily: "'Outfit', sans-serif" }}>{v.title}</div>
+                  <div style={{ fontSize: 13, color: darkMode ? "rgba(255,255,255,0.5)" : "rgba(18,9,25,0.5)", lineHeight: 1.6 }}>{v.desc}</div>
                 </div>
               </GlassCard>
             ))}
@@ -675,14 +742,14 @@ const AboutPage = ({ darkMode, setPage }) => (
       <style>{`@media(max-width:768px){.about-grid{grid-template-columns:1fr!important}}`}</style>
     </Section>
     {/* Team */}
-    <Section darkMode={darkMode} style={{ background: darkMode ? "#070B1F" : "#EEF2FF" }}>
+    <Section darkMode={darkMode} style={{ background: darkMode ? "#1A0C27" : "#EEF2FF" }}>
       <SectionTag label="The Team" darkMode={darkMode} />
       <SectionTitle darkMode={darkMode}>Meet the Builders</SectionTitle>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(220px,1fr))", gap: 20, marginTop: 48 }}>
         {TEAM.map(m => (
           <GlassCard key={m.name} darkMode={darkMode} style={{ padding: 28, textAlign: "center" }}>
-            <div style={{ width: 72, height: 72, borderRadius: "50%", background: `linear-gradient(135deg, ${m.color}, ${m.color}88)`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px", fontSize: 24, fontWeight: 800, color: "#fff", fontFamily: "'Syne', sans-serif" }}>{m.initials}</div>
-            <div style={{ fontWeight: 800, fontSize: 16, color: darkMode ? "#fff" : "#0A0F2C", fontFamily: "'Syne', sans-serif", marginBottom: 4 }}>{m.name}</div>
+            <div style={{ width: 72, height: 72, borderRadius: "50%", background: `linear-gradient(135deg, ${m.color}, ${m.color}88)`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px", fontSize: 24, fontWeight: 800, color: "#D1D5DB", fontFamily: "'Outfit', sans-serif" }}>{m.initials}</div>
+            <div style={{ fontWeight: 800, fontSize: 16, color: darkMode ? "#D1D5DB" : "#120919", fontFamily: "'Outfit', sans-serif", marginBottom: 4 }}>{m.name}</div>
             <div style={{ fontSize: 12, color: m.color, fontWeight: 600, letterSpacing: "0.5px" }}>{m.role}</div>
           </GlassCard>
         ))}
@@ -759,7 +826,7 @@ const ContactPage = ({ darkMode }) => {
     width:"100%", padding:"14px 16px", paddingRight: touched[field] ? 44 : 16, borderRadius:10,
     background: c ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.04)",
     border:`1.5px solid ${showError(field) ? "#EF4444" : showOk(field) ? "#10B981" : c ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)"}`,
-    color: c ? "#fff" : "#0A0F2C", fontSize:14, outline:"none", fontFamily:"'DM Sans', sans-serif", boxSizing:"border-box",
+    color: c ? "#D1D5DB" : "#120919", fontSize:14, outline:"none", fontFamily:"'DM Sans', sans-serif", boxSizing:"border-box",
     transition:"border-color 0.3s",
   });
 
@@ -789,15 +856,15 @@ const ContactPage = ({ darkMode }) => {
                 <div style={{ width: 80, height: 80, borderRadius: "50%", background: "rgba(16,185,129,0.15)", border: "2px solid rgba(16,185,129,0.3)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px", color: "#10B981", animation: "scaleIn 0.5s ease" }}>
                   <Icon name="check" size={36} />
                 </div>
-                <h3 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 24, color: c ? "#fff" : "#0A0F2C", marginBottom: 12 }}>Message Sent! 🎉</h3>
-                <p style={{ color: c ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", fontSize: 15, marginBottom: 8, lineHeight: 1.8 }}>We'll contact you within <strong style={{color:"#10B981"}}>24 hours</strong>!</p>
-                <p style={{ color: c ? "rgba(255,255,255,0.4)" : "rgba(10,15,44,0.4)", fontSize: 13 }}>Check your inbox for a confirmation email.</p>
-                <button onClick={() => setSent(false)} data-hover style={{ marginTop: 28, background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "14px 28px", borderRadius: 10, color: "#fff", fontWeight: 700, fontSize: 14 }}>Send Another Message</button>
+                <h3 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: 24, color: c ? "#D1D5DB" : "#120919", marginBottom: 12 }}>Message Sent! 🎉</h3>
+                <p style={{ color: c ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)", fontSize: 15, marginBottom: 8, lineHeight: 1.8 }}>We'll contact you within <strong style={{color:"#10B981"}}>24 hours</strong>!</p>
+                <p style={{ color: c ? "rgba(255,255,255,0.4)" : "rgba(18,9,25,0.4)", fontSize: 13 }}>Check your inbox for a confirmation email.</p>
+                <button onClick={() => setSent(false)} data-hover style={{ marginTop: 28, background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "14px 28px", borderRadius: 10, color: "#D1D5DB", fontWeight: 700, fontSize: 14 }}>Send Another Message</button>
                 <style>{`@keyframes scaleIn{0%{transform:scale(0);opacity:0}50%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}`}</style>
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                <h3 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 20, color: c ? "#fff" : "#0A0F2C", marginBottom: 4 }}>Start Your Project</h3>
+                <h3 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: 20, color: c ? "#D1D5DB" : "#120919", marginBottom: 4 }}>Start Your Project</h3>
                 {/* Name */}
                 <InputWrap field="name"><input placeholder="Full Name *" value={form.name} onChange={e => setForm({...form, name:e.target.value})} onBlur={() => blur("name")} style={inputStyle("name")} /></InputWrap>
                 {errorMsg("name","Name must be at least 2 characters")}
@@ -815,16 +882,16 @@ const ContactPage = ({ darkMode }) => {
                 {/* Budget Slider */}
                 <div>
                   <div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}>
-                    <span style={{fontSize:13,fontWeight:600,color:c?"rgba(255,255,255,0.6)":"rgba(10,15,44,0.6)"}}>Project Budget</span>
-                    <span style={{fontSize:14,fontWeight:800,color:"#2563EB",fontFamily:"'Syne', sans-serif"}}>
+                    <span style={{fontSize:13,fontWeight:600,color:c?"rgba(255,255,255,0.6)":"rgba(18,9,25,0.6)"}}>Project Budget</span>
+                    <span style={{fontSize:14,fontWeight:800,color:"#2563EB",fontFamily:"'Outfit', sans-serif"}}>
                       {form.budget >= 25000 ? "$25,000+" : `$${form.budget.toLocaleString()}`}
                     </span>
                   </div>
                   <input type="range" min="500" max="25000" step="500" value={form.budget} onChange={e => setForm({...form, budget:parseInt(e.target.value)})}
                     style={{width:"100%",height:6,borderRadius:3,appearance:"none",background:`linear-gradient(90deg,#2563EB 0%,#06B6D4 ${(form.budget/25000)*100}%,${c?"rgba(255,255,255,0.08)":"rgba(0,0,0,0.08)"} ${(form.budget/25000)*100}%)`,outline:"none"}} />
                   <div style={{display:"flex",justifyContent:"space-between",marginTop:6}}>
-                    <span style={{fontSize:11,color:c?"rgba(255,255,255,0.3)":"rgba(10,15,44,0.3)"}}>$500</span>
-                    <span style={{fontSize:11,color:c?"rgba(255,255,255,0.3)":"rgba(10,15,44,0.3)"}}>$25K+</span>
+                    <span style={{fontSize:11,color:c?"rgba(255,255,255,0.3)":"rgba(18,9,25,0.3)"}}>$500</span>
+                    <span style={{fontSize:11,color:c?"rgba(255,255,255,0.3)":"rgba(18,9,25,0.3)"}}>$25K+</span>
                   </div>
                   <style>{`input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#06B6D4);cursor:pointer;box-shadow:0 2px 8px rgba(37,99,235,0.4);border:3px solid #fff}`}</style>
                 </div>
@@ -832,7 +899,7 @@ const ContactPage = ({ darkMode }) => {
                 <InputWrap field="message"><textarea placeholder="Tell us about your project... *" value={form.message} onChange={e => setForm({...form, message:e.target.value})} onBlur={() => blur("message")} rows={4} style={{...inputStyle("message"), resize:"vertical"}} /></InputWrap>
                 {errorMsg("message","Please describe your project (min 10 chars)")}
                 {/* Submit */}
-                <button onClick={submit} data-hover style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "16px", borderRadius: 12, color: "#fff", fontWeight: 700, fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxShadow: "0 8px 32px rgba(37,99,235,0.35)", transition: "transform 0.2s", marginTop: 4 }}>
+                <button onClick={submit} data-hover style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "16px", borderRadius: 12, color: "#D1D5DB", fontWeight: 700, fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxShadow: "0 8px 32px rgba(37,99,235,0.35)", transition: "transform 0.2s", marginTop: 4 }}>
                   Send Message <Icon name="send" size={16} />
                 </button>
               </div>
@@ -845,51 +912,7 @@ const ContactPage = ({ darkMode }) => {
   );
 };
 
-// ─── FLOATING ELEMENTS (WhatsApp + Back to Top) ───────────────────────────────
-const FloatingElements = ({ darkMode }) => {
-  const [showTop, setShowTop] = useState(false);
-  const [waTooltip, setWaTooltip] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 300);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <>
-      {/* WhatsApp Button */}
-      <div style={{ position: "fixed", bottom: 24, right: 24, zIndex: 9990 }}
-        onMouseEnter={() => setWaTooltip(true)} onMouseLeave={() => setWaTooltip(false)}>
-        {waTooltip && <div style={{ position: "absolute", bottom: "100%", right: 0, marginBottom: 10, background: darkMode ? "rgba(0,0,0,0.85)" : "#fff", color: darkMode ? "#fff" : "#0A0F2C", padding: "8px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", boxShadow: "0 4px 20px rgba(0,0,0,0.2)", border: `1px solid ${darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)"}` }}>
-          💬 Chat with us
-          <div style={{ position: "absolute", bottom: -5, right: 20, width: 10, height: 10, background: darkMode ? "rgba(0,0,0,0.85)" : "#fff", transform: "rotate(45deg)", borderRight: `1px solid ${darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)"}`, borderBottom: `1px solid ${darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)"}` }} />
-        </div>}
-        <a href="https://wa.me/923097690424" target="_blank" rel="noopener noreferrer" data-hover
-          style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 56, height: 56, borderRadius: "50%", background: "#25D366", color: "#fff", boxShadow: "0 4px 20px rgba(37,211,102,0.4)", animation: "waBounce 3s ease-in-out infinite", textDecoration: "none", fontSize: 26 }}>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        </a>
-        <style>{`@keyframes waBounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}60%{transform:translateY(-4px)}}`}</style>
-      </div>
-
-      {/* Back to Top */}
-      <button onClick={() => window.scrollTo({top:0,behavior:"smooth"})} data-hover
-        style={{
-          position: "fixed", bottom: 90, right: 28, zIndex: 9989,
-          width: 44, height: 44, borderRadius: "50%",
-          background: darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)",
-          backdropFilter: "blur(10px)",
-          border: `1px solid ${darkMode ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"}`,
-          color: darkMode ? "#fff" : "#0A0F2C", cursor: "pointer",
-          display: "flex", alignItems: "center", justifyContent: "center",
-          opacity: showTop ? 1 : 0, transform: showTop ? "translateY(0)" : "translateY(20px)",
-          transition: "all 0.4s ease", pointerEvents: showTop ? "all" : "none",
-        }}>
-        <Icon name="chevron_up" size={20} />
-      </button>
-    </>
-  );
-};
 
 // ─── COOKIE CONSENT ───────────────────────────────────────────────────────────
 const CookieConsent = ({ darkMode }) => {
@@ -903,19 +926,19 @@ const CookieConsent = ({ darkMode }) => {
   return (
     <div style={{
       position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 9980,
-      background: darkMode ? "rgba(10,15,44,0.95)" : "rgba(255,255,255,0.95)",
+      background: darkMode ? "rgba(18,9,25,0.95)" : "rgba(255,255,255,0.95)",
       backdropFilter: "blur(20px)",
       borderTop: `1px solid ${darkMode ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)"}`,
       padding: "16px 40px",
       display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24,
       animation: "slideUp 0.5s ease",
     }}>
-      <p style={{ fontSize: 13, color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", margin: 0, lineHeight: 1.6 }}>
+      <p style={{ fontSize: 13, color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)", margin: 0, lineHeight: 1.6 }}>
         🍪 We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.
       </p>
       <div style={{ display: "flex", gap: 10, flexShrink: 0 }}>
-        <button onClick={accept} data-hover style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "10px 24px", borderRadius: 8, color: "#fff", fontWeight: 700, fontSize: 13 }}>Accept</button>
-        <button onClick={() => setShow(false)} style={{ background: "none", border: `1px solid ${darkMode ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.1)"}`, cursor: "pointer", padding: "10px 18px", borderRadius: 8, color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(10,15,44,0.6)", fontWeight: 600, fontSize: 13, fontFamily: "inherit" }}>Dismiss</button>
+        <button onClick={accept} data-hover style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "10px 24px", borderRadius: 8, color: "#D1D5DB", fontWeight: 700, fontSize: 13 }}>Accept</button>
+        <button onClick={() => setShow(false)} style={{ background: "none", border: `1px solid ${darkMode ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.1)"}`, cursor: "pointer", padding: "10px 18px", borderRadius: 8, color: darkMode ? "rgba(255,255,255,0.6)" : "rgba(18,9,25,0.6)", fontWeight: 600, fontSize: 13, fontFamily: "inherit" }}>Dismiss</button>
       </div>
       <style>{`@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}`}</style>
     </div>
@@ -928,16 +951,16 @@ const NotFoundPage = ({ darkMode, setPage }) => {
   useEffect(() => { const id = setInterval(() => setBob(p => p + 1), 50); return () => clearInterval(id); }, []);
   const c = darkMode;
   return (
-    <div style={{ paddingTop: 80, minHeight: "80vh", display: "flex", alignItems: "center", justifyContent: "center", background: c ? "#0A0F2C" : "#F8FAFF" }}>
+    <div style={{ paddingTop: 80, minHeight: "80vh", display: "flex", alignItems: "center", justifyContent: "center", background: c ? "#120919" : "#F8FAFF" }}>
       <div style={{ textAlign: "center", maxWidth: 500, padding: "40px" }}>
         {/* Animated robot */}
         <div style={{ fontSize: 100, marginBottom: 24, transform: `translateY(${Math.sin(bob*0.06)*10}px)`, transition: "transform 0.3s ease" }}>🤖</div>
-        <div style={{ fontSize: 80, fontWeight: 900, fontFamily: "'Syne', sans-serif", background: "linear-gradient(135deg,#2563EB,#06B6D4,#EC4899)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", marginBottom: 16, letterSpacing: "-3px" }}>404</div>
-        <h2 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 28, color: c ? "#fff" : "#0A0F2C", marginBottom: 16 }}>Page Not Found</h2>
-        <p style={{ color: c ? "rgba(255,255,255,0.5)" : "rgba(10,15,44,0.5)", fontSize: 15, lineHeight: 1.8, marginBottom: 32 }}>
+        <div style={{ fontSize: 80, fontWeight: 900, fontFamily: "'Outfit', sans-serif", background: "linear-gradient(135deg,#2563EB,#06B6D4,#EC4899)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", marginBottom: 16, letterSpacing: "-3px" }}>404</div>
+        <h2 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: 28, color: c ? "#D1D5DB" : "#120919", marginBottom: 16 }}>Page Not Found</h2>
+        <p style={{ color: c ? "rgba(255,255,255,0.5)" : "rgba(18,9,25,0.5)", fontSize: 15, lineHeight: 1.8, marginBottom: 32 }}>
           The page you're looking for seems to have wandered off into the digital void. Let's get you back on track.
         </p>
-        <button onClick={() => setPage("home")} data-hover style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "14px 32px", borderRadius: 12, color: "#fff", fontWeight: 700, fontSize: 15, display: "inline-flex", alignItems: "center", gap: 8, boxShadow: "0 8px 32px rgba(37,99,235,0.35)" }}>
+        <button onClick={() => setPage("home")} data-hover style={{ background: "linear-gradient(135deg,#2563EB,#06B6D4)", border: "none", cursor: "pointer", padding: "14px 32px", borderRadius: 12, color: "#D1D5DB", fontWeight: 700, fontSize: 15, display: "inline-flex", alignItems: "center", gap: 8, boxShadow: "0 8px 32px rgba(37,99,235,0.35)" }}>
           <Icon name="arrow_left" size={16} /> Go Home
         </button>
       </div>
@@ -949,7 +972,7 @@ const NotFoundPage = ({ darkMode, setPage }) => {
 
 // ─── FOOTER ────────────────────────────────────────────────────────────────────
 const Footer = ({ darkMode, setPage }) => (
-  <footer style={{ background: darkMode ? "#050813" : "#0A0F2C", padding: "60px 40px 32px" }}>
+  <footer style={{ background: darkMode ? "#0A040E" : "#120919", padding: "60px 40px 32px" }}>
     <div style={{ maxWidth: 1200, margin: "0 auto" }}>
       <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 48, marginBottom: 48 }} className="footer-grid">
         <div>
@@ -957,7 +980,7 @@ const Footer = ({ darkMode, setPage }) => (
             <div style={{ width: 32, height: 32, background: "linear-gradient(135deg,#2563EB,#06B6D4)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Icon name="layers" size={16} />
             </div>
-            <span style={{ fontWeight: 800, fontSize: 16, color: "#fff", fontFamily: "'Syne', sans-serif" }}>Stack Systems</span>
+            <span style={{ fontWeight: 800, fontSize: 16, color: "#D1D5DB", fontFamily: "'Outfit', sans-serif" }}>Stack Systems</span>
           </div>
           <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 14, lineHeight: 1.8, maxWidth: 260 }}>United Kingdom's premium digital agency. We build, design, and grow businesses worldwide.</p>
         </div>
@@ -967,7 +990,7 @@ const Footer = ({ darkMode, setPage }) => (
           { label: "Contact", links: [{ label: "hello@stacksystems.pk", id: "contact" }, { label: "+92 309 7690424", id: "contact" }, { label: "Islamabad, PK", id: "contact" }] },
         ].map(col => (
           <div key={col.label}>
-            <div style={{ color: "#fff", fontWeight: 700, fontSize: 13, letterSpacing: "1px", textTransform: "uppercase", marginBottom: 16 }}>{col.label}</div>
+            <div style={{ color: "#D1D5DB", fontWeight: 700, fontSize: 13, letterSpacing: "1px", textTransform: "uppercase", marginBottom: 16 }}>{col.label}</div>
             {col.links.map(l => (
               <button key={l.label} onClick={() => setPage(l.id)} style={{ display: "block", background: "none", border: "none", cursor: "pointer", color: "rgba(255,255,255,0.45)", fontSize: 14, marginBottom: 10, padding: 0, textAlign: "left", fontFamily: "inherit", transition: "color 0.2s" }}
                 onMouseEnter={e => e.target.style.color = "#06B6D4"} onMouseLeave={e => e.target.style.color = "rgba(255,255,255,0.45)"}>
@@ -997,7 +1020,7 @@ const HomePage = ({ darkMode, setPage }) => (
     <section style={{ padding: "80px 40px", background: "linear-gradient(135deg, #2563EB, #06B6D4)", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", top: -100, right: -100, width: 400, height: 400, borderRadius: "50%", background: "rgba(255,255,255,0.05)" }} />
       <div style={{ maxWidth: 800, margin: "0 auto", textAlign: "center", position: "relative", zIndex: 1 }}>
-        <h2 style={{ fontSize: "clamp(28px,4vw,52px)", fontWeight: 900, fontFamily: "'Syne', sans-serif", color: "#fff", letterSpacing: "-2px", marginBottom: 20 }}>Ready to Transform Your Business?</h2>
+        <h2 style={{ fontSize: "clamp(28px,4vw,52px)", fontWeight: 900, fontFamily: "'Outfit', sans-serif", color: "#D1D5DB", letterSpacing: "-2px", marginBottom: 20 }}>Ready to Transform Your Business?</h2>
         <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 17, marginBottom: 36, lineHeight: 1.7 }}>Join 80+ businesses that trust Stack Systems with their digital growth.</p>
         <button onClick={() => setPage("contact")} data-hover style={{ background: "#fff", border: "none", cursor: "pointer", padding: "16px 36px", borderRadius: 12, color: "#2563EB", fontWeight: 800, fontSize: 16, boxShadow: "0 8px 32px rgba(0,0,0,0.2)" }}>
           Start Your Project Today
@@ -1075,8 +1098,8 @@ export default function App() {
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: darkMode ? "#0A0F2C" : "#F8FAFF", fontFamily: "'DM Sans', 'Inter', sans-serif", color: darkMode ? "#fff" : "#0A0F2C", overflowX: "hidden", transition: "background 0.4s ease, color 0.4s ease" }}>
-      <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <div style={{ minHeight: "100vh", background: darkMode ? "#120919" : "#F8FAFF", fontFamily: "'Plus Jakarta Sans', sans-serif", color: darkMode ? "#D1D5DB" : "#120919", overflowX: "hidden", transition: "background 0.4s ease, color 0.4s ease" }}>
+      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
       <SEOHead page={page} />
       {loading && <Loader onDone={() => setLoading(false)} />}
       <CustomCursor darkMode={darkMode} />
@@ -1085,7 +1108,6 @@ export default function App() {
         {renderPage()}
       </main>
       <Footer darkMode={darkMode} setPage={navigate} />
-      <FloatingElements darkMode={darkMode} />
       <CookieConsent darkMode={darkMode} />
       <style>{`
 *{margin:0;padding:0;box-sizing:border-box}

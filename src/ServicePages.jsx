@@ -24,7 +24,7 @@ const CodeRainBg = () => {
     const chars = 'const function return import export async await => {} () [] <> React Next.js Flutter Node.js API REST GraphQL'.split('');
     let raf;
     const draw = () => {
-      ctx.fillStyle = 'rgba(10, 15, 44, 0.08)';
+      ctx.fillStyle = 'rgba(18,9,25, 0.08)';
       ctx.fillRect(0, 0, w, h);
       ctx.font = '13px monospace';
       for (let i = 0; i < drops.length; i++) {
@@ -208,9 +208,9 @@ const ProcessStepper = ({ steps, color, darkMode }) => {
   return (
     <div>
       {/* Step indicators — horizontal flow */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0, marginBottom: 48, overflowX: 'auto', padding: '0 16px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', maxWidth: 600, margin: '0 auto 48px', padding: '0 16px' }}>
         {steps.map((step, i) => (
-          <div key={step.step} style={{ display: 'flex', alignItems: 'center' }}>
+          <div key={step.step} style={{ display: 'flex', alignItems: 'center', flex: i < steps.length - 1 ? 1 : 0 }}>
             <motion.div
               onClick={() => setActiveStep(i)}
               animate={{ scale: activeStep === i ? 1.1 : 1 }}
@@ -219,14 +219,14 @@ const ProcessStepper = ({ steps, color, darkMode }) => {
                 background: activeStep === i ? `linear-gradient(135deg, ${color}, ${color}bb)` : darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)',
                 border: `2px solid ${activeStep === i ? color : darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 4,
-                color: activeStep === i ? '#fff' : darkMode ? 'rgba(255,255,255,0.4)' : 'rgba(10,15,44,0.4)',
+                color: activeStep === i ? '#fff' : darkMode ? 'rgba(255,255,255,0.4)' : 'rgba(18,9,25,0.4)',
                 transition: 'all 0.4s ease', flexShrink: 0,
               }}
             >
               <Icon name={step.icon} size={22} />
             </motion.div>
             {i < steps.length - 1 && (
-              <div style={{ width: 60, height: 2, background: darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)', position: 'relative', flexShrink: 0 }}>
+              <div style={{ flex: 1, minWidth: 12, height: 2, background: darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)', position: 'relative' }}>
                 <motion.div
                   animate={{ width: activeStep > i ? '100%' : '0%' }}
                   transition={{ duration: 0.5 }}
@@ -242,8 +242,8 @@ const ProcessStepper = ({ steps, color, darkMode }) => {
         <motion.div key={activeStep} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}
           style={{ textAlign: 'center', maxWidth: 500, margin: '0 auto' }}>
           <div style={{ fontSize: 13, fontWeight: 700, color, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: 8 }}>Step {activeStep + 1}</div>
-          <h3 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 24, color: darkMode ? '#fff' : '#0A0F2C', marginBottom: 12 }}>{steps[activeStep].step}</h3>
-          <p style={{ fontSize: 15, color: darkMode ? 'rgba(255,255,255,0.6)' : 'rgba(10,15,44,0.6)', lineHeight: 1.7 }}>{steps[activeStep].desc}</p>
+          <h3 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: 24, color: darkMode ? '#fff' : '#120919', marginBottom: 12 }}>{steps[activeStep].step}</h3>
+          <p style={{ fontSize: 15, color: darkMode ? 'rgba(255,255,255,0.6)' : 'rgba(18,9,25,0.6)', lineHeight: 1.7 }}>{steps[activeStep].desc}</p>
         </motion.div>
       </AnimatePresence>
     </div>
@@ -264,7 +264,7 @@ const FAQAccordion = ({ faqs, color, darkMode }) => {
         <GlassCard key={i} darkMode={darkMode} hover={false} onClick={() => setOpenIdx(openIdx === i ? null : i)}
           style={{ padding: 0, cursor: 'pointer', overflow: 'hidden' }}>
           <div style={{ padding: '20px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-            <span style={{ fontWeight: 700, fontSize: 15, color: darkMode ? '#fff' : '#0A0F2C', flex: 1 }}>{faq.q}</span>
+            <span style={{ fontWeight: 700, fontSize: 15, color: darkMode ? '#fff' : '#120919', flex: 1 }}>{faq.q}</span>
             <motion.div animate={{ rotate: openIdx === i ? 180 : 0 }} transition={{ duration: 0.3 }} style={{ color, flexShrink: 0 }}>
               <Icon name="chevron_down" size={18} />
             </motion.div>
@@ -273,7 +273,7 @@ const FAQAccordion = ({ faqs, color, darkMode }) => {
             {openIdx === i && (
               <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }} style={{ overflow: 'hidden' }}>
-                <div style={{ padding: '0 24px 20px', fontSize: 14, color: darkMode ? 'rgba(255,255,255,0.6)' : 'rgba(10,15,44,0.6)', lineHeight: 1.8, borderTop: `1px solid ${darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`, paddingTop: 16 }}>
+                <div style={{ padding: '0 24px 20px', fontSize: 14, color: darkMode ? 'rgba(255,255,255,0.6)' : 'rgba(18,9,25,0.6)', lineHeight: 1.8, borderTop: `1px solid ${darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`, paddingTop: 16 }}>
                   {faq.a}
                 </div>
               </motion.div>
@@ -324,7 +324,7 @@ const BeforeAfterSlider = ({ items, darkMode }) => {
             style={{
               padding: '10px 24px', borderRadius: 100, fontWeight: 700, fontSize: 14, cursor: 'pointer', border: 'none',
               background: activeIdx === i ? 'linear-gradient(135deg, #F59E0B, #EC4899)' : c ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
-              color: activeIdx === i ? '#fff' : c ? 'rgba(255,255,255,0.6)' : 'rgba(10,15,44,0.6)',
+              color: activeIdx === i ? '#fff' : c ? 'rgba(255,255,255,0.6)' : 'rgba(18,9,25,0.6)',
               transition: 'all 0.3s', fontFamily: 'inherit',
             }}>{it.label}</button>
         ))}
@@ -402,7 +402,7 @@ const BeforeAfterSlider = ({ items, darkMode }) => {
         <div style={{ position: 'absolute', top: 16, right: 20, fontSize: 11, fontWeight: 700, letterSpacing: '2px', color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase', zIndex: 5 }}>After</div>
       </div>
 
-      <p style={{ textAlign: 'center', marginTop: 20, fontSize: 13, color: c ? 'rgba(255,255,255,0.4)' : 'rgba(10,15,44,0.4)', fontStyle: 'italic' }}>
+      <p style={{ textAlign: 'center', marginTop: 20, fontSize: 13, color: c ? 'rgba(255,255,255,0.4)' : 'rgba(18,9,25,0.4)', fontStyle: 'italic' }}>
         ← Drag the slider to compare →
       </p>
     </div>
@@ -427,7 +427,7 @@ const PortfolioShowcase = ({ items, darkMode }) => {
             style={{
               padding: '8px 20px', borderRadius: 100, fontWeight: 600, fontSize: 13, cursor: 'pointer', border: 'none',
               background: filter === cat ? 'linear-gradient(135deg, #EC4899, #8B5CF6)' : c ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
-              color: filter === cat ? '#fff' : c ? 'rgba(255,255,255,0.6)' : 'rgba(10,15,44,0.6)',
+              color: filter === cat ? '#fff' : c ? 'rgba(255,255,255,0.6)' : 'rgba(18,9,25,0.6)',
               transition: 'all 0.3s', fontFamily: 'inherit',
             }}>{cat}</button>
         ))}
@@ -449,8 +449,8 @@ const PortfolioShowcase = ({ items, darkMode }) => {
                 </div>
               </div>
               <div style={{ padding: 24 }}>
-                <h3 style={{ fontWeight: 800, fontSize: 17, fontFamily: "'Syne', sans-serif", color: c ? '#fff' : '#0A0F2C', marginBottom: 8, letterSpacing: '-0.5px' }}>{item.title}</h3>
-                <p style={{ fontSize: 13, color: c ? 'rgba(255,255,255,0.5)' : 'rgba(10,15,44,0.55)', lineHeight: 1.7 }}>{item.desc}</p>
+                <h3 style={{ fontWeight: 800, fontSize: 17, fontFamily: "'Outfit', sans-serif", color: c ? '#fff' : '#120919', marginBottom: 8, letterSpacing: '-0.5px' }}>{item.title}</h3>
+                <p style={{ fontSize: 13, color: c ? 'rgba(255,255,255,0.5)' : 'rgba(18,9,25,0.55)', lineHeight: 1.7 }}>{item.desc}</p>
               </div>
             </GlassCard>
           ))}
@@ -471,13 +471,13 @@ const SEOPillars = ({ pillars, darkMode }) => (
           <div style={{ width: 52, height: 52, borderRadius: 14, background: `${pillar.color}18`, border: `1px solid ${pillar.color}30`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20, color: pillar.color }}>
             <Icon name={pillar.icon} size={24} />
           </div>
-          <h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Syne', sans-serif", color: darkMode ? '#fff' : '#0A0F2C', marginBottom: 10 }}>{pillar.name}</h3>
-          <p style={{ fontSize: 13, color: darkMode ? 'rgba(255,255,255,0.5)' : 'rgba(10,15,44,0.5)', lineHeight: 1.7, marginBottom: 20 }}>{pillar.desc}</p>
+          <h3 style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Outfit', sans-serif", color: darkMode ? '#fff' : '#120919', marginBottom: 10 }}>{pillar.name}</h3>
+          <p style={{ fontSize: 13, color: darkMode ? 'rgba(255,255,255,0.5)' : 'rgba(18,9,25,0.5)', lineHeight: 1.7, marginBottom: 20 }}>{pillar.desc}</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {pillar.items.map(item => (
               <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Icon name="check" size={12} style={{ color: pillar.color }} />
-                <span style={{ fontSize: 13, color: darkMode ? 'rgba(255,255,255,0.65)' : 'rgba(10,15,44,0.65)' }}>{item}</span>
+                <span style={{ fontSize: 13, color: darkMode ? 'rgba(255,255,255,0.65)' : 'rgba(18,9,25,0.65)' }}>{item}</span>
               </div>
             ))}
           </div>
@@ -508,12 +508,12 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
   return (
     <div style={{ paddingTop: 80 }}>
       {/* ═══ HERO ═══ */}
-      <section style={{ padding: '80px 40px 80px', background: c ? '#070B1F' : '#EEF2FF', position: 'relative', overflow: 'hidden', minHeight: 460 }}>
+      <section style={{ padding: '80px 40px 80px', background: c ? '#1A0C27' : '#EEF2FF', position: 'relative', overflow: 'hidden', minHeight: 460 }}>
         {HeroBg && <HeroBg />}
         <div style={{ position: 'absolute', inset: 0, backgroundImage: `linear-gradient(${c ? 'rgba(37,99,235,0.03)' : 'rgba(37,99,235,0.02)'} 1px,transparent 1px),linear-gradient(90deg,${c ? 'rgba(37,99,235,0.03)' : 'rgba(37,99,235,0.02)'} 1px,transparent 1px)`, backgroundSize: '60px 60px', pointerEvents: 'none' }} />
         <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 2 }}>
           <motion.button initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} onClick={() => setPage('services')} data-hover
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: c ? 'rgba(255,255,255,0.55)' : 'rgba(10,15,44,0.55)', display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, marginBottom: 32, fontFamily: 'inherit' }}>
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: c ? 'rgba(255,255,255,0.55)' : 'rgba(18,9,25,0.55)', display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, marginBottom: 32, fontFamily: 'inherit' }}>
             <Icon name="arrow_left" size={16} /> All Services
           </motion.button>
           <motion.div initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 200 }}
@@ -521,13 +521,13 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
             <Icon name={data.icon} size={30} />
           </motion.div>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            style={{ fontSize: 'clamp(36px,5vw,68px)', fontWeight: 900, fontFamily: "'Syne', sans-serif", color: c ? '#fff' : '#0A0F2C', letterSpacing: '-2px', lineHeight: 1.05, marginBottom: 16, whiteSpace: 'pre-line', maxWidth: 600 }}>
+            style={{ fontSize: 'clamp(36px,5vw,68px)', fontWeight: 900, fontFamily: "'Outfit', sans-serif", color: c ? '#fff' : '#120919', letterSpacing: '-2px', lineHeight: 1.05, marginBottom: 16, whiteSpace: 'pre-line', maxWidth: 600 }}>
             {data.headline}
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
             style={{ fontSize: 17, color: data.color, fontWeight: 600, marginBottom: 24 }}>{data.tagline}</motion.p>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
-            style={{ fontSize: 16, color: c ? 'rgba(255,255,255,0.6)' : 'rgba(10,15,44,0.6)', maxWidth: 560, lineHeight: 1.8, marginBottom: 32 }}>{data.description}</motion.p>
+            style={{ fontSize: 16, color: c ? 'rgba(255,255,255,0.6)' : 'rgba(18,9,25,0.6)', maxWidth: 560, lineHeight: 1.8, marginBottom: 32 }}>{data.description}</motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, type: 'spring' }}>
             <RippleButton onClick={() => setPage('contact')} style={{
               background: `linear-gradient(135deg, ${data.color}, ${data.color}cc)`, border: 'none',
@@ -555,8 +555,8 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
               <div style={{ width: 48, height: 48, borderRadius: 14, background: `${sub.color}18`, border: `1px solid ${sub.color}30`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16, color: sub.color }}>
                 <Icon name={sub.icon} size={22} />
               </div>
-              <h3 style={{ fontWeight: 800, fontSize: 16, fontFamily: "'Syne', sans-serif", color: c ? '#fff' : '#0A0F2C', marginBottom: 8 }}>{sub.title}</h3>
-              <p style={{ fontSize: 13, color: c ? 'rgba(255,255,255,0.5)' : 'rgba(10,15,44,0.55)', lineHeight: 1.7 }}>{sub.desc}</p>
+              <h3 style={{ fontWeight: 800, fontSize: 16, fontFamily: "'Outfit', sans-serif", color: c ? '#fff' : '#120919', marginBottom: 8 }}>{sub.title}</h3>
+              <p style={{ fontSize: 13, color: c ? 'rgba(255,255,255,0.5)' : 'rgba(18,9,25,0.55)', lineHeight: 1.7 }}>{sub.desc}</p>
             </GlassCard>
           ))}
         </StaggeredCards>
@@ -564,7 +564,7 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
 
       {/* ═══ PORTFOLIO SHOWCASE (Design page only) ═══ */}
       {data.portfolio && (
-        <Section darkMode={c} style={{ background: c ? '#070B1F' : '#EEF2FF' }}>
+        <Section darkMode={c} style={{ background: c ? '#1A0C27' : '#EEF2FF' }}>
           <ScrollReveal><SectionTag label="Portfolio" darkMode={c} /></ScrollReveal>
           <ScrollReveal delay={0.1}>
             <SectionTitle darkMode={c}>
@@ -573,7 +573,7 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
             </SectionTitle>
           </ScrollReveal>
           <ScrollReveal delay={0.15}>
-            <p style={{ color: c ? 'rgba(255,255,255,0.55)' : 'rgba(10,15,44,0.55)', fontSize: 16, maxWidth: 480, marginBottom: 40, lineHeight: 1.8 }}>
+            <p style={{ color: c ? 'rgba(255,255,255,0.55)' : 'rgba(18,9,25,0.55)', fontSize: 16, maxWidth: 480, marginBottom: 40, lineHeight: 1.8 }}>
               A curated selection of our finest design work across branding, UI, and motion.
             </p>
           </ScrollReveal>
@@ -583,7 +583,7 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
 
       {/* ═══ BEFORE/AFTER SLIDER (Video page only) ═══ */}
       {data.beforeAfter && (
-        <Section darkMode={c} style={{ background: c ? '#070B1F' : '#EEF2FF' }}>
+        <Section darkMode={c} style={{ background: c ? '#1A0C27' : '#EEF2FF' }}>
           <ScrollReveal><SectionTag label="Before & After" darkMode={c} /></ScrollReveal>
           <ScrollReveal delay={0.1}>
             <SectionTitle darkMode={c}>
@@ -592,7 +592,7 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
             </SectionTitle>
           </ScrollReveal>
           <ScrollReveal delay={0.15}>
-            <p style={{ color: c ? 'rgba(255,255,255,0.55)' : 'rgba(10,15,44,0.55)', fontSize: 16, maxWidth: 480, marginBottom: 40, lineHeight: 1.8 }}>
+            <p style={{ color: c ? 'rgba(255,255,255,0.55)' : 'rgba(18,9,25,0.55)', fontSize: 16, maxWidth: 480, marginBottom: 40, lineHeight: 1.8 }}>
               Drag the slider to compare raw footage with our professional editing.
             </p>
           </ScrollReveal>
@@ -602,7 +602,7 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
 
       {/* ═══ SEO PILLARS (only for SEO page) ═══ */}
       {data.pillars && (
-        <Section darkMode={c} style={{ background: c ? '#070B1F' : '#EEF2FF' }}>
+        <Section darkMode={c} style={{ background: c ? '#1A0C27' : '#EEF2FF' }}>
           <ScrollReveal><SectionTag label="Three Pillars" darkMode={c} /></ScrollReveal>
           <ScrollReveal delay={0.1}>
             <SectionTitle darkMode={c}>
@@ -617,7 +617,7 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
       )}
 
       {/* ═══ ANIMATED PROCESS ═══ */}
-      <Section darkMode={c} style={{ background: data.pillars ? undefined : (c ? '#070B1F' : '#EEF2FF') }}>
+      <Section darkMode={c} style={{ background: data.pillars ? undefined : (c ? '#1A0C27' : '#EEF2FF') }}>
         <ScrollReveal><SectionTag label="Our Process" darkMode={c} /></ScrollReveal>
         <ScrollReveal delay={0.1}>
           <SectionTitle darkMode={c}>
@@ -643,14 +643,14 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
           {data.techStack.map(tech => (
             <GlassCard key={tech.name} darkMode={c} style={{ padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 10 }}>
               <div style={{ width: 10, height: 10, borderRadius: '50%', background: tech.color, boxShadow: `0 0 12px ${tech.color}60` }} />
-              <span style={{ fontWeight: 600, fontSize: 14, color: c ? '#fff' : '#0A0F2C' }}>{tech.name}</span>
+              <span style={{ fontWeight: 600, fontSize: 14, color: c ? '#fff' : '#120919' }}>{tech.name}</span>
             </GlassCard>
           ))}
         </StaggeredCards>
       </Section>
 
       {/* ═══ WHY US ═══ */}
-      <Section darkMode={c} style={{ background: c ? '#070B1F' : '#EEF2FF' }}>
+      <Section darkMode={c} style={{ background: c ? '#1A0C27' : '#EEF2FF' }}>
         <ScrollReveal><SectionTag label="Why Stack Systems" darkMode={c} /></ScrollReveal>
         <ScrollReveal delay={0.1}>
           <SectionTitle darkMode={c}>
@@ -665,8 +665,8 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
                 <div style={{ width: 48, height: 48, borderRadius: 14, background: `${data.color}15`, border: `1px solid ${data.color}25`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16, color: data.color }}>
                   <Icon name={item.icon} size={22} />
                 </div>
-                <h4 style={{ fontWeight: 800, fontSize: 15, fontFamily: "'Syne', sans-serif", color: c ? '#fff' : '#0A0F2C', marginBottom: 8 }}>{item.title}</h4>
-                <p style={{ fontSize: 13, color: c ? 'rgba(255,255,255,0.5)' : 'rgba(10,15,44,0.5)', lineHeight: 1.7 }}>{item.desc}</p>
+                <h4 style={{ fontWeight: 800, fontSize: 15, fontFamily: "'Outfit', sans-serif", color: c ? '#fff' : '#120919', marginBottom: 8 }}>{item.title}</h4>
+                <p style={{ fontSize: 13, color: c ? 'rgba(255,255,255,0.5)' : 'rgba(18,9,25,0.5)', lineHeight: 1.7 }}>{item.desc}</p>
               </GlassCard>
             </AlternateSlide>
           ))}
@@ -676,7 +676,7 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
 
 
       {/* ═══ FAQ ═══ */}
-      <Section darkMode={c} style={{ background: c ? '#070B1F' : '#EEF2FF' }}>
+      <Section darkMode={c} style={{ background: c ? '#1A0C27' : '#EEF2FF' }}>
         <ScrollReveal><SectionTag label="FAQ" darkMode={c} /></ScrollReveal>
         <ScrollReveal delay={0.1}>
           <SectionTitle darkMode={c}>
@@ -704,8 +704,8 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
                 <div style={{ width: 48, height: 48, borderRadius: 14, background: `${s.color}18`, border: `1px solid ${s.color}30`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16, color: s.color }}>
                   <Icon name={s.icon} size={22} />
                 </div>
-                <h3 style={{ fontWeight: 800, fontSize: 16, fontFamily: "'Syne', sans-serif", color: c ? '#fff' : '#0A0F2C', marginBottom: 8 }}>{s.label}</h3>
-                <p style={{ fontSize: 13, color: c ? 'rgba(255,255,255,0.5)' : 'rgba(10,15,44,0.55)', lineHeight: 1.7, marginBottom: 16 }}>{s.desc}</p>
+                <h3 style={{ fontWeight: 800, fontSize: 16, fontFamily: "'Outfit', sans-serif", color: c ? '#fff' : '#120919', marginBottom: 8 }}>{s.label}</h3>
+                <p style={{ fontSize: 13, color: c ? 'rgba(255,255,255,0.5)' : 'rgba(18,9,25,0.55)', lineHeight: 1.7, marginBottom: 16 }}>{s.desc}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: s.color, fontWeight: 600, fontSize: 13 }}>
                   Explore <Icon name="arrow_right" size={14} />
                 </div>
@@ -720,7 +720,7 @@ export default function ServicePage({ serviceKey, darkMode, setPage }) {
         <div style={{ position: 'absolute', top: -100, right: -100, width: 400, height: 400, borderRadius: '50%', background: 'rgba(255,255,255,0.05)' }} />
         <div style={{ maxWidth: 700, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <ScrollReveal>
-            <h2 style={{ fontSize: 'clamp(28px,4vw,48px)', fontWeight: 900, fontFamily: "'Syne', sans-serif", color: '#fff', letterSpacing: '-1.5px', marginBottom: 16 }}>
+            <h2 style={{ fontSize: 'clamp(28px,4vw,48px)', fontWeight: 900, fontFamily: "'Outfit', sans-serif", color: '#fff', letterSpacing: '-1.5px', marginBottom: 16 }}>
               Ready to Start Your {data.title} Project?
             </h2>
           </ScrollReveal>
