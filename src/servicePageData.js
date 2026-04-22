@@ -1,6 +1,12 @@
 // ═══════════════════════════════════════════════════════════
 // SERVICE PAGE DATA — unique content for each dedicated page
 // ═══════════════════════════════════════════════════════════
+import imgFinEdge from './assets/portfolio/finedge_mockup_1776837169612.png';
+import imgNovaBrand from './assets/portfolio/novabrand_mockup_1776837234094.png';
+import imgShopFlow from './assets/portfolio/shopflow_mockup_1776837255056.png';
+import imgTechPulse from './assets/portfolio/techpulse_mockup_1776837324352.png';
+import imgCineVault from './assets/portfolio/cinevault_mockup_1776837661087.png';
+import imgRankBoost from './assets/portfolio/rankboost_mockup_1776837683703.png';
 
 export const SERVICE_PAGES = {
   /* ─── 1. DEVELOPMENT ──────────────────────────────────── */
@@ -74,12 +80,12 @@ export const SERVICE_PAGES = {
       { title: 'Print Design', icon: 'briefcase', desc: 'Business cards, brochures, packaging & marketing collateral', color: '#F59E0B' },
     ],
     portfolio: [
-      { title: 'NovaBrand Identity', category: 'Branding', emoji: '🎨', color: '#EC4899', desc: 'Complete brand identity system including logo, color palette, typography, and brand guidelines for a tech startup.' },
-      { title: 'Zenith Logo Suite', category: 'Logo Design', emoji: '✨', color: '#8B5CF6', desc: 'Minimalist logo design with multiple variations for digital and print applications.' },
-      { title: 'Pulse Social Kit', category: 'Social Media', emoji: '📱', color: '#2563EB', desc: '30+ Instagram, Facebook, and LinkedIn post templates with consistent brand voice.' },
-      { title: 'FinEdge Dashboard', category: 'UI Design', emoji: '💻', color: '#06B6D4', desc: 'Clean, data-rich dashboard interface design for a fintech analytics platform.' },
-      { title: 'EcoBloom Packaging', category: 'Packaging', emoji: '📦', color: '#10B981', desc: 'Sustainable product packaging design for an organic skincare brand.' },
-      { title: 'Apex Motion Reel', category: 'Motion Graphics', emoji: '🎬', color: '#F59E0B', desc: 'Animated logo reveal and brand intro sequence for corporate presentations.' },
+      { title: 'NovaBrand Identity', category: 'Branding', emoji: imgNovaBrand, color: '#EC4899', desc: 'Complete brand identity system including logo, color palette, typography, and brand guidelines for a tech startup.' },
+      { title: 'Zenith Logo Suite', category: 'Logo Design', emoji: imgCineVault, color: '#8B5CF6', desc: 'Minimalist logo design with multiple variations for digital and print applications.' },
+      { title: 'Pulse Social Kit', category: 'Social Media', emoji: imgTechPulse, color: '#2563EB', desc: '30+ Instagram, Facebook, and LinkedIn post templates with consistent brand voice.' },
+      { title: 'FinEdge Dashboard', category: 'UI Design', emoji: imgFinEdge, color: '#06B6D4', desc: 'Clean, data-rich dashboard interface design for a fintech analytics platform.' },
+      { title: 'EcoBloom Packaging', category: 'Packaging', emoji: imgShopFlow, color: '#10B981', desc: 'Sustainable product packaging design for an organic skincare brand.' },
+      { title: 'Apex Motion Reel', category: 'Motion Graphics', emoji: imgRankBoost, color: '#F59E0B', desc: 'Animated logo reveal and brand intro sequence for corporate presentations.' },
     ],
     techStack: [
       { name: 'Figma', color: '#F24E1E' },

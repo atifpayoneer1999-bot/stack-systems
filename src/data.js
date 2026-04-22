@@ -1,4 +1,10 @@
 // ─── DATA ─────────────────────────────────────────────────────────────────────
+import imgFinEdge from './assets/portfolio/finedge_mockup_1776837169612.png';
+import imgNovaBrand from './assets/portfolio/novabrand_mockup_1776837234094.png';
+import imgShopFlow from './assets/portfolio/shopflow_mockup_1776837255056.png';
+import imgTechPulse from './assets/portfolio/techpulse_mockup_1776837324352.png';
+import imgCineVault from './assets/portfolio/cinevault_mockup_1776837661087.png';
+import imgRankBoost from './assets/portfolio/rankboost_mockup_1776837683703.png';
 
 export const SERVICES = [
   { id: "web-mobile", icon: "smartphone", label: "Web & Mobile Apps", color: "#2563EB", desc: "Cross-platform apps built with React Native, Flutter & Next.js", short: "Apps", category: "development" },
@@ -11,15 +17,15 @@ export const SERVICES = [
 ];
 
 export const PORTFOLIO = [
-  { title: "FinEdge Banking App", cat: "Mobile", img: "💳", tag: "Fintech", color: "#2563EB", description: "A full-featured banking mobile app with biometric login, real-time transactions, and investment tracking." },
-  { title: "NovaBrand Identity", cat: "Design", img: "🎨", tag: "Branding", color: "#EC4899", description: "Complete brand overhaul including logo, color system, typography, and print collateral for a luxury fashion house." },
-  { title: "ShopFlow E-Commerce", cat: "Web", img: "🛍️", tag: "E-Commerce", color: "#8B5CF6", description: "High-converting Shopify Plus storefront with custom checkout, A/B tested landing pages, and analytics dashboard." },
-  { title: "TechPulse Campaign", cat: "Marketing", img: "📊", tag: "Marketing", color: "#10B981", description: "Multi-channel ad campaign across Facebook, Google & TikTok that generated 12x ROAS in 3 months." },
-  { title: "CineVault Video", cat: "Design", img: "🎬", tag: "Production", color: "#F59E0B", description: "Corporate brand video series with motion graphics, voiceover, and YouTube optimization strategy." },
-  { title: "RankBoost SEO", cat: "Marketing", img: "🚀", tag: "Growth", color: "#EF4444", description: "Complete SEO overhaul that moved a SaaS product from page 5 to top 3 for 40+ competitive keywords." },
-  { title: "MediCare Portal", cat: "Web", img: "🏥", tag: "Healthcare", color: "#06B6D4", description: "Patient management portal with appointment scheduling, telehealth, and EHR integration." },
-  { title: "FitTrack Mobile", cat: "Mobile", img: "💪", tag: "Health", color: "#8B5CF6", description: "Fitness tracking app with workout plans, nutrition logging, progress photos, and social features." },
-  { title: "CloudDesk App", cat: "Web", img: "☁️", tag: "SaaS", color: "#2563EB", description: "Project management SaaS with kanban boards, time tracking, invoicing, and team collaboration tools." },
+  { title: "FinEdge Banking App", cat: "Mobile", img: imgFinEdge, tag: "Fintech", color: "#2563EB", description: "A full-featured banking mobile app with biometric login, real-time transactions, and investment tracking." },
+  { title: "NovaBrand Identity", cat: "Design", img: imgNovaBrand, tag: "Branding", color: "#EC4899", description: "Complete brand overhaul including logo, color system, typography, and print collateral for a luxury fashion house." },
+  { title: "ShopFlow E-Commerce", cat: "Web", img: imgShopFlow, tag: "E-Commerce", color: "#8B5CF6", description: "High-converting Shopify Plus storefront with custom checkout, A/B tested landing pages, and analytics dashboard." },
+  { title: "TechPulse Campaign", cat: "Marketing", img: imgTechPulse, tag: "Marketing", color: "#10B981", description: "Multi-channel ad campaign across Facebook, Google & TikTok that generated 12x ROAS in 3 months." },
+  { title: "CineVault Video", cat: "Design", img: imgCineVault, tag: "Production", color: "#F59E0B", description: "Corporate brand video series with motion graphics, voiceover, and YouTube optimization strategy." },
+  { title: "RankBoost SEO", cat: "Marketing", img: imgRankBoost, tag: "Growth", color: "#EF4444", description: "Complete SEO overhaul that moved a SaaS product from page 5 to top 3 for 40+ competitive keywords." },
+  { title: "MediCare Portal", cat: "Web", img: imgShopFlow, tag: "Healthcare", color: "#06B6D4", description: "Patient management portal with appointment scheduling, telehealth, and EHR integration." },
+  { title: "FitTrack Mobile", cat: "Mobile", img: imgFinEdge, tag: "Health", color: "#8B5CF6", description: "Fitness tracking app with workout plans, nutrition logging, progress photos, and social features." },
+  { title: "CloudDesk App", cat: "Web", img: imgTechPulse, tag: "SaaS", color: "#2563EB", description: "Project management SaaS with kanban boards, time tracking, invoicing, and team collaboration tools." },
 ];
 
 export const PORTFOLIO_CATS = ["All", "Web", "Mobile", "Design", "Marketing"];
