@@ -6,6 +6,7 @@ import {
   PortfolioLightbox,
   ContactInfoPanel,
 } from "./missing-pieces";
+import { Analytics } from "@vercel/analytics/react";
 import { ScrollReveal, StaggeredCards, ZoomReveal, AlternateSlide, StaggeredZoomGrid } from "./animations";
 import { PORTFOLIO } from "./data";
 
@@ -1107,6 +1108,7 @@ export default function App() {
       </main>
       <Footer darkMode={darkMode} setPage={navigate} />
       <CookieConsent darkMode={darkMode} />
+      <Analytics />
       <style>{`
 *{margin:0;padding:0;box-sizing:border-box}
 @media(hover:hover)and(pointer:fine){*{cursor:none!important}body{cursor:none!important}button,a{cursor:none!important}}
